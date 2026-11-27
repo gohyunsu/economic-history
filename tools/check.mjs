@@ -77,6 +77,7 @@ for(const [id,expectedNumbers] of Object.entries({
 for(const name of [...lectures.map(x=>`lecture/${x}`),...readings.map(x=>`reading/${x}`),'index.html']){
   const file=path.join(docs,name);
   const html=fs.readFileSync(file,'utf8');
+  if(html.includes('study-guide.pdf')||html.includes('class="pdf-link"'))errors.push(`Obsolete PDF link: ${name}`);
   if(/@@MATH(?:BLOCK|INLINE)\d+@@/.test(html))errors.push(`Unrendered math token: ${name}`);
   if(/<del\b/i.test(html))errors.push(`Unexpected strikethrough: ${name}`);
   if(/\*\*[^*\n]+\*\*/.test(html))errors.push(`Unrendered bold Markdown: ${name}`);
@@ -89,15 +90,14 @@ for(const name of [...lectures.map(x=>`lecture/${x}`),...readings.map(x=>`readin
   }
 }
 
-for(const dir of ['docs','content','guide']){
+for(const dir of ['docs','content']){
   const walk=p=>{for(const item of fs.readdirSync(p,{withFileTypes:true})){
     const full=path.join(p,item.name);
     if(item.isDirectory())walk(full);
-    else if(/\.(m4a|mp3|pptx?)$/i.test(item.name)||(/\.pdf$/i.test(item.name)&&path.relative(root,full)!=='docs\\study-guide.pdf'&&path.relative(root,full)!=='docs/study-guide.pdf'&&path.relative(root,full)!=='guide\\main.pdf'&&path.relative(root,full)!=='guide/main.pdf'))errors.push(`Source-like file in project: ${full}`);
+    else if(/\.(m4a|mp3|pptx?|pdf)$/i.test(item.name))errors.push(`Source-like file in project: ${full}`);
   }};walk(path.join(root,dir));
 }
 
-if(!fs.existsSync(path.join(docs,'study-guide.pdf')))errors.push('Missing downloadable PDF');
 const home=fs.readFileSync(path.join(docs,'index.html'),'utf8');
 if(/읽는 방법|class="home-note"|class="hero-formula"|class="path-line"/.test(home))errors.push('Redundant homepage instructions or decorations remain');
 if(lectures.length!==10)errors.push(`${lectures.length}/10 lecture pages`);
@@ -111,4 +111,4 @@ for(const name of readings){
 if(!fs.readFileSync(path.join(lectureDir,'261007.html'),'utf8').includes('href="../reading/ferguson.html"'))errors.push('Ferguson lecture link missing');
 if(slideSections!==688||images!==688||expectedSlides!==688)errors.push(`Slide coverage: ${slideSections} sections, ${images} images, ${expectedSlides} expected`);
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
-else console.log(`Verified ${lectures.length} lectures, ${slideSections} slide explanations and images, ${readings.length} reading guides with ${readingQuestions} disclosure answers, navigation, links and PDF.`);
+else console.log(`Verified ${lectures.length} lectures, ${slideSections} slide explanations and images, ${readings.length} reading guides with ${readingQuestions} disclosure answers, navigation and links.`);

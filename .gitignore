@@ -5,10 +5,5 @@
 /.research/
 /node_modules/
 /tmp/
-/guide/*.aux
-/guide/*.log
-/guide/*.out
-/guide/*.toc
-/guide/*.synctex.gz
-/guide/*.pdf
+/guide/
 /.DS_Store

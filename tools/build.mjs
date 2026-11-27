@@ -88,86 +88,15 @@ function htmlWithMath(markdown) {
   if(/@@STRONG\d+@@/.test(html)) throw new Error('Unreplaced strong token');
   return html;
 }
-function texEscape(s) {return String(s).replace(/[\\{}%&#_^~]/g,c=>({'\\':'\\textbackslash{}','{':'\\{','}':'\\}','%':'\\%','&':'\\&','#':'\\#','_':'\\_','^':'\\^{}','~':'\\textasciitilde{}'}[c]));}
-function texUrl(s) {return String(s).replaceAll('~','%7E').replace(/[%#&_$]/g,c=>({'%':'\\%','#':'\\#','&':'\\&','_':'\\_','$':'\\$'}[c]));}
-function inlineTex(s) {
-  let out=''; let i=0;
-  while(i<s.length){
-    if(s[i]==='$' && s[i-1]!=='\\') {const j=s.indexOf('$',i+1); if(j>i){out+=s.slice(i,j+1);i=j+1;continue;}}
-    if(s.startsWith('**',i)){const j=s.indexOf('**',i+2);if(j>i){out+=`\\textbf{${inlineTex(s.slice(i+2,j))}}`;i=j+2;continue;}}
-    if(s[i]==='*'){const j=s.indexOf('*',i+1);if(j>i+1){out+=`\\emph{${inlineTex(s.slice(i+1,j))}}`;i=j+1;continue;}}
-    if(s[i]==='`'){const j=s.indexOf('`',i+1);if(j>i){out+=`\\texttt{${texEscape(s.slice(i+1,j))}}`;i=j+1;continue;}}
-    if(s[i]==='['){const link=s.slice(i).match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)/);if(link){out+=`\\href{${texUrl(link[2])}}{${texEscape(link[1])}}`;i+=link[0].length;continue;}}
-    let j=i+1;while(j<s.length&&!['$','*','`','['].includes(s[j]))j++;
-    out+=texEscape(s.slice(i,j));i=j;
-  }
-  return out;
-}
-function markdownToTex(md,{reading=false}={}){
-  const lines=md.replaceAll('\r\n','\n').split('\n');const out=[];
-  for(let i=0;i<lines.length;i++){
-    const line=lines[i].trim();if(!line){out.push('');continue;}
-    if(line==='$$'){let block=[];i++;while(i<lines.length&&lines[i].trim()!=='$$')block.push(lines[i++]);if(i>=lines.length)throw new Error('Unclosed math');out.push('\\[',...block,'\\]');continue;}
-    if(line.startsWith(':::question ')){out.push(`\\Needspace{9\\baselineskip}\\paragraph{${inlineTex(line.slice(12))}}`);continue;}
-    if(line===':::')continue;
-    if(line.startsWith('### ')){out.push(`\\paragraph{${inlineTex(line.slice(4))}}`);continue;}
-    if(line.startsWith('## ')){out.push(`${reading?'\\subsubsection*':'\\subsubsection'}{${inlineTex(line.slice(3))}}`);continue;}
-    if(line.startsWith('- ')){out.push(`\\noindent\\textbullet\ ${inlineTex(line.slice(2))}\\par`);continue;}
-    if(line.startsWith('<details>')){const plain=line.replace(/<[^>]*>/g,' ');out.push(`${inlineTex(plain)}\\par`);continue;}
-    if(line.startsWith('|')){out.push(inlineTex(line.replaceAll('|',' · '))+'\\par');continue;}
-    out.push(inlineTex(line)+'\\par');
-  }
-  return out.join('\n');
-}
-function writeTex(){
-  let out=String.raw`\documentclass[10pt,a4paper]{article}
-\usepackage[a4paper,margin=22mm,headheight=14pt]{geometry}
-\usepackage{kotex}
-\setmainhanjafont{SimSun}
-\usepackage{amsmath,amssymb}
-\usepackage{needspace}
-\usepackage{xcolor}
-\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0.55em}
-\setcounter{tocdepth}{2}
-\begin{document}
-\begin{titlepage}\centering\vspace*{3cm}
-{\Large 경제사\par}\vspace{1.1cm}
-{\Huge\bfseries 슬라이드별 학습 가이드\par}\vspace{1.1cm}
-{\large 경제사 연구의 방법부터 세계경제의 재편까지\par}
-\vfill {\large 2026년 2학기\par}\end{titlepage}
-\tableofcontents\clearpage
-`;
-  for(const c of lectures){
-    out+=`\n\\section{${texEscape(c.title)}}\n${inlineTex(c.intro)}\\par\n`;
-    // Keep these slide headings with their opening explanations across PDF page breaks.
-    for(const s of c.slides){
-      const freshPage=(c.id==='260909'&&[11,53].includes(s.number))||(c.id==='260916'&&[19,20,24,25,53,97].includes(s.number))||(c.id==='260923'&&[27,32,46,51,52,53,56,74].includes(s.number))||(c.id==='260930'&&[20,28,31,35,40].includes(s.number))||(c.id==='261007'&&[66,67,74,75,76,81].includes(s.number));
-      const finalFit=c.id==='261028'&&s.number===92?'\\enlargethispage{3\\baselineskip}\n':'';
-      out+=`\n${freshPage?'\\clearpage\n':''}${finalFit}\\subsection{${texEscape(`슬라이드 ${String(s.number).padStart(2,'0')} · ${s.title}`)}}\n${markdownToTex(s.markdown)}\n`;
-    }
-    for(const r of readingDocs.filter(x=>x.date===c.id)){
-      const title=`읽기 · ${texEscape(r.title)}`;
-      out+=`\n\\clearpage\\phantomsection\n\\addcontentsline{toc}{subsection}{${title}}\n\\subsection*{${title}}\n${markdownToTex(r.markdown,{reading:true})}\n`;
-    }
-  }
-  // Math mode's Latin font has no Hangul glyphs; wrap Korean labels in text mode.
-  const hangulInMath=expr=>expr.replace(/\\text\{([^}]*[가-힣][^}]*)\}/g,(_,s)=>`\\mbox{${s}}`).replace(/[가-힣]+/g,(s,pos,whole)=>whole.slice(0,pos).endsWith('\\mbox{')?s:`\\mbox{${s}}`);
-  out=out.replace(/\$([^$\n]+)\$/g,(_,expr)=>`$${hangulInMath(expr)}$`);
-  out=out.replace(/\\\[([\s\S]*?)\\\]/g,(_,expr)=>`\\[${hangulInMath(expr)}\\]`);
-  out+='\n\\end{document}\n';
-  fs.mkdirSync(path.join(root,'guide'),{recursive:true});fs.writeFileSync(path.join(root,'guide','main.tex'),out);
-}
 const mathjax=`<script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']],displayMath:[['\\\\[','\\\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>`;
 const navCards=current=>lectures.map(c=>`<a class="chapter-link ${current===c.id?'is-current':''}" href="../lecture/${c.id}.html"><span class="chapter-num">${c.id.slice(2)}</span><span><strong>${esc(c.title)}</strong><small>${esc(c.short)}</small></span><span class="chapter-count">${c.count}</span></a>`).join('');
 function shell(pageTitle,body,prefix=''){
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="경제사 슬라이드별 학습 가이드"><title>${esc(pageTitle)} · 경제사</title><link rel="stylesheet" href="${prefix}assets/site.css?v=${cssVersion}">${mathjax}</head><body data-prefix="${prefix}"><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><a class="brand" href="${prefix}index.html"><span class="brand-mark">∂</span><span class="brand-title">경제사 <b>가이드</b></span></a><span class="header-divider"></span><span class="header-subtitle">슬라이드별 학습 가이드</span><a class="pdf-link" href="${prefix}study-guide.pdf" download>PDF 가이드 ↓</a><button type="button" class="search-trigger" data-search-trigger aria-label="전체 검색 열기"><span>⌕</span> 검색 <kbd>/</kbd></button></header>${body}<dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog><dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">슬라이드와 읽기 해설을 함께 검색합니다. Esc로 닫기</p></div></dialog><script src="${prefix}assets/search-index.js"></script><script src="${prefix}assets/site.js?v=${scriptVersion}"></script></body></html>`;
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="경제사 슬라이드별 학습 가이드"><title>${esc(pageTitle)} · 경제사</title><link rel="stylesheet" href="${prefix}assets/site.css?v=${cssVersion}">${mathjax}</head><body data-prefix="${prefix}"><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><a class="brand" href="${prefix}index.html"><span class="brand-mark">∂</span><span class="brand-title">경제사 <b>가이드</b></span></a><span class="header-divider"></span><span class="header-subtitle">슬라이드별 학습 가이드</span><button type="button" class="search-trigger" data-search-trigger aria-label="전체 검색 열기"><span>⌕</span> 검색 <kbd>/</kbd></button></header>${body}<dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog><dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">슬라이드와 읽기 해설을 함께 검색합니다. Esc로 닫기</p></div></dialog><script src="${prefix}assets/search-index.js"></script><script src="${prefix}assets/site.js?v=${scriptVersion}"></script></body></html>`;
 }
 function sidebar(c){return `<aside class="sidebar"><a class="sidebar-home" href="../index.html">← 전체 목차</a><div class="sidebar-label">슬라이드 묶음</div><nav aria-label="슬라이드 묶음 목록" class="chapter-nav">${navCards(c.id)}</nav><div class="sidebar-label sidebar-label-slides">이 자료의 슬라이드</div><nav aria-label="슬라이드 목차" class="slide-nav">${c.slides.map(s=>`<a href="#s${String(s.number).padStart(3,'0')}" data-slide-link="${String(s.number).padStart(3,'0')}"><span>${String(s.number).padStart(2,'0')}</span>${esc(s.title)}</a>`).join('')}</nav></aside>`;}
 function writeIndex(){
   const cards=lectures.map(c=>`<a class="overview-card card-${c.color}" href="lecture/${c.id}.html"><div class="overview-card-top"><span>${c.id.slice(2)}</span><span>${c.count}개 슬라이드</span></div><h3>${esc(c.title)}</h3><p>${esc(c.short)}</p><div class="card-arrow">학습하기 <span>↗</span></div></a>`).join('');
-  const body=`<main class="home-main"><section class="home-hero"><div class="eyebrow">경제사 · 2026년 2학기</div><h1>사람과 제도를 따라<br><em>경제의 긴 시간을 읽다</em></h1><p>인구와 생산·교환의 변화에서 산업혁명과 세계경제의 재편까지 흐름을 잇는다.</p><div class="hero-actions"><a class="primary-button" href="lecture/260902.html">처음부터 읽기 <span>→</span></a><a class="pdf-link" href="study-guide.pdf" download>PDF 내려받기 ↓</a><span>${lectures.length}개 슬라이드 묶음 · ${lectures.reduce((sum,c)=>sum+c.count,0)}개 슬라이드</span></div></section><section class="learning-path"><div class="section-kicker">슬라이드 묶음</div><h2>사람·생산·교환에서 세계경제의 재편까지</h2><div class="overview-grid">${cards}</div></section><footer class="site-footer">경제사 · 2026-2</footer></main>`;
+  const body=`<main class="home-main"><section class="home-hero"><div class="eyebrow">경제사 · 2026년 2학기</div><h1>사람과 제도를 따라<br><em>경제의 긴 시간을 읽다</em></h1><p>인구와 생산·교환의 변화에서 산업혁명과 세계경제의 재편까지 흐름을 잇는다.</p><div class="hero-actions"><a class="primary-button" href="lecture/260902.html">처음부터 읽기 <span>→</span></a><span>${lectures.length}개 슬라이드 묶음 · ${lectures.reduce((sum,c)=>sum+c.count,0)}개 슬라이드</span></div></section><section class="learning-path"><div class="section-kicker">슬라이드 묶음</div><h2>사람·생산·교환에서 세계경제의 재편까지</h2><div class="overview-grid">${cards}</div></section><footer class="site-footer">경제사 · 2026-2</footer></main>`;
   fs.writeFileSync(path.join(docs,'index.html'),shell('전체 목차',body));
 }
 function extraDiagram(c,s){
@@ -212,8 +141,8 @@ function writeReading(r){
   fs.writeFileSync(path.join(docs,'reading',`${r.id}.html`),shell(r.title,body,'../'));
 }
 fs.mkdirSync(path.join(docs,'lecture'),{recursive:true});fs.mkdirSync(path.join(docs,'reading'),{recursive:true});fs.mkdirSync(path.join(docs,'assets'),{recursive:true});
-writeTex();writeIndex();lectures.forEach(writeLecture);readingDocs.forEach(writeReading);
+writeIndex();lectures.forEach(writeLecture);readingDocs.forEach(writeReading);
 const indexText=markdown=>markdown.replace(/^:::question /gm,'').replace(/^:::[ \t]*$/gm,'').replace(/<[^>]+>|\$\$?/g,' ').replace(/[*_`#|\\]/g,' ').replace(/\s+/g,' ');
 const search=[...lectures.flatMap(c=>c.slides.map(s=>({url:`lecture/${c.id}.html#s${String(s.number).padStart(3,'0')}`,chapterTitle:c.title,slide:String(s.number),title:s.title,text:indexText(s.markdown)}))),...readingDocs.map(r=>({url:`reading/${r.id}.html`,chapterTitle:'읽기 자료',slide:'읽기',title:r.title,text:indexText(r.markdown)}))];
 fs.writeFileSync(path.join(docs,'assets','search-index.js'),`window.GUIDE_SEARCH=${JSON.stringify(search)};\n`);
-console.log(`Built ${lectures.length} lectures, ${search.length} searchable sections, and guide/main.tex`);
+console.log(`Built ${lectures.length} lectures and ${search.length} searchable sections`);
