@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 import re
+import shutil
 import subprocess
 import sys
 
@@ -20,7 +21,7 @@ SOURCE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT.parent / 'sl
 RESEARCH = ROOT.parent / '.research'
 DEST = ROOT / 'docs' / 'assets' / 'slides'
 INDEX_FILE = ROOT / 'content' / 'slide-index.json'
-POPPLER = Path(r'C:\Users\hsmai\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\poppler\Library\bin\pdftoppm.exe')
+POPPLER = shutil.which('pdftoppm') or r'C:\Users\hsmai\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\poppler\Library\bin\pdftoppm.exe'
 RESEARCH.mkdir(parents=True, exist_ok=True)
 DEST.mkdir(parents=True, exist_ok=True)
 existing = json.loads(INDEX_FILE.read_text(encoding='utf-8')) if INDEX_FILE.exists() else []

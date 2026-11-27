@@ -45,26 +45,33 @@ for(const name of readings){
   if(nav.length!==headings)errors.push(`${id}: ${nav.length}/${headings} reading navigation links`);
   sections.forEach((section,i)=>{if(section[1]!==String(i+1).padStart(2,'0')||nav[i]?.[1]!==section[1])errors.push(`${id}: reading navigation mismatch at ${i+1}`);});
   readingQuestions+=questions;
-  const textReading=['mccloskey','david','goldin','greif'].includes(id);
+  const textReading=['mccloskey','david','goldin','greif','clark','yang'].includes(id);
   const originalTriggers=[...html.matchAll(/data-original-open/g)].length;
   const originalDialogs=[...html.matchAll(/id="original-text-dialog"/g)].length;
   if(originalTriggers!==(textReading?1:0)||originalDialogs!==(textReading?1:0))errors.push(`${id}: original-text panel ${originalTriggers} triggers, ${originalDialogs} dialogs`);
   if(textReading&&!html.includes(`data-reading-id="${id}"`))errors.push(`${id}: original-text panel id mismatch`);
 }
 
-for(const [id,expectedPages] of Object.entries({mccloskey:28,david:6,goldin:18,greif:4})){
+for(const [id,expectedNumbers] of Object.entries({
+  mccloskey:Array.from({length:28},(_,i)=>i+1),
+  david:Array.from({length:6},(_,i)=>i+1),
+  goldin:Array.from({length:18},(_,i)=>i+1),
+  greif:Array.from({length:4},(_,i)=>i+1),
+  clark:Array.from({length:16},(_,i)=>i+1),
+  yang:[95,96,97,98,99,100,132,133,134],
+})){
   const file=path.join(docs,'assets','original-text',`${id}.txt`);
   if(!fs.existsSync(file)){errors.push(`Missing original text: ${id}`);continue}
   const source=fs.readFileSync(file,'utf8');
   const markers=[...source.matchAll(/^\[\[PAGE (\d+)\]\]$/gm)];
   const pageNumbers=markers.map(match=>Number(match[1]));
-  if(pageNumbers.length!==expectedPages||pageNumbers.some((number,i)=>number!==i+1))errors.push(`${id}: original text page sequence mismatch (${pageNumbers.length}/${expectedPages})`);
+  if(pageNumbers.length!==expectedNumbers.length||pageNumbers.some((number,i)=>number!==expectedNumbers[i]))errors.push(`${id}: original text page sequence mismatch (${pageNumbers.join(', ')})`);
   if(markers.some((marker,i)=>source.slice(marker.index+marker[0].length,markers[i+1]?.index??source.length).trim().length<100))errors.push(`${id}: an original text page is empty or too short`);
-  if(source.length<expectedPages*250)errors.push(`${id}: original text appears too short`);
+  if(source.length<expectedNumbers.length*250)errors.push(`${id}: original text appears too short`);
   if(/\[(?:왼쪽|오른쪽) 열\]|PDF 쪽수 기준 · OCR/.test(source))errors.push(`${id}: raw extraction markup remains`);
   const body=source.slice(markers[0]?.index??0);
   const shortLines=body.split('\n').filter(line=>line.length>12&&line.length<55&&!/^\[\[PAGE /.test(line));
-  if(shortLines.length>expectedPages*12)errors.push(`${id}: excessive PDF line breaks remain (${shortLines.length})`);
+  if(shortLines.length>expectedNumbers.length*12)errors.push(`${id}: excessive PDF line breaks remain (${shortLines.length})`);
 }
 
 for(const name of [...lectures.map(x=>`lecture/${x}`),...readings.map(x=>`reading/${x}`),'index.html']){
@@ -93,8 +100,8 @@ for(const dir of ['docs','content','guide']){
 if(!fs.existsSync(path.join(docs,'study-guide.pdf')))errors.push('Missing downloadable PDF');
 const home=fs.readFileSync(path.join(docs,'index.html'),'utf8');
 if(/읽는 방법|class="home-note"|class="hero-formula"|class="path-line"/.test(home))errors.push('Redundant homepage instructions or decorations remain');
-if(lectures.length!==8)errors.push(`${lectures.length}/8 lecture pages`);
-if(readings.length!==9)errors.push(`${readings.length}/9 reading pages`);
+if(lectures.length!==10)errors.push(`${lectures.length}/10 lecture pages`);
+if(readings.length!==11)errors.push(`${readings.length}/11 reading pages`);
 const ferguson=fs.readFileSync(path.join(readingDir,'ferguson.html'),'utf8');
 if(!ferguson.includes('https://embed.ted.com/talks/niall_ferguson_the_6_killer_apps_of_prosperity'))errors.push('Ferguson video embed missing');
 for(const name of readings){
@@ -102,6 +109,6 @@ for(const name of readings){
   if(readingGuide.includes('reading-question-count')||/\d+개 (?:질문 )?펼쳐보기/.test(readingGuide))errors.push(`${name} reading guide shows question-count labels`);
 }
 if(!fs.readFileSync(path.join(lectureDir,'261007.html'),'utf8').includes('href="../reading/ferguson.html"'))errors.push('Ferguson lecture link missing');
-if(slideSections!==576||images!==576||expectedSlides!==576)errors.push(`Slide coverage: ${slideSections} sections, ${images} images, ${expectedSlides} expected`);
+if(slideSections!==688||images!==688||expectedSlides!==688)errors.push(`Slide coverage: ${slideSections} sections, ${images} images, ${expectedSlides} expected`);
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
 else console.log(`Verified ${lectures.length} lectures, ${slideSections} slide explanations and images, ${readings.length} reading guides with ${readingQuestions} disclosure answers, navigation, links and PDF.`);

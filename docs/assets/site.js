@@ -104,7 +104,7 @@ slideDialog.addEventListener('click',e=>{if(e.target===slideDialog)slideDialog.c
     const query=search.value.trim().toLocaleLowerCase();
     if(!query||!pages.length)return;
     const found=pages.map((page,i)=>({page,i})).filter(item=>item.page.text.toLocaleLowerCase().includes(query));
-    matches.append(document.createTextNode(found.length?`${found.length}개 PDF 쪽에서 발견: `:'일치하는 쪽이 없습니다.'));
+    matches.append(document.createTextNode(found.length?`${found.length}개 쪽에서 발견: `:'일치하는 쪽이 없습니다.'));
       for(const item of found){
       const button=document.createElement('button');button.type='button';button.textContent=String(item.page.number);
       button.addEventListener('click',()=>{current=item.i;renderPage();pageView.scrollTop=0});
@@ -116,7 +116,7 @@ slideDialog.addEventListener('click',e=>{if(e.target===slideDialog)slideDialog.c
     current=0;
     pageSelect.replaceChildren();
     for(const [i,page] of pages.entries()){
-      const option=document.createElement('option');option.value=String(i);option.textContent=`${page.number} / ${pages.length}`;pageSelect.append(option);
+      const option=document.createElement('option');option.value=String(i);option.textContent=String(page.number);pageSelect.append(option);
     }
       setStatus(`${pages.length}쪽의 원문 텍스트를 열었습니다.`);
       renderPage();renderMatches();
