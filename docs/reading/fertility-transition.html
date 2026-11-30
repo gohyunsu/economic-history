@@ -21,34 +21,85 @@
 </div></details>
 <details class="question"><summary>기대 생존아 수와 목표 달성 확률은 어떻게 다른가?</summary><div class="question-answer"><p>기댓값 <span class="math-inline">\(E[K]=ns\)</span>는 <strong>실제 생존 자녀가 적어도 <span class="math-inline">\(k\)</span>명일 확률</strong>과 다르다. 자녀들의 생존이 서로 독립이고 각자 확률 <span class="math-inline">\(s=0.8\)</span>로 성인기에 도달한다고 하는 설명용 모형에서 세 명을 낳으면 평균 생존아 수는 <span class="math-inline">\(3(0.8)=2.4\)</span>명이다. 그러나 적어도 두 명이 생존할 확률은 <span class="math-inline">\(\binom{3}{2}(0.8)^2(0.2)+(0.8)^3=0.896\)</span>이다. 네 명을 낳으면 그 확률은 <span class="math-inline">\(1-(0.2)^4-4(0.8)(0.2)^3=0.9728\)</span>로 높아진다. 따라서 같은 두 명의 생존 자녀를 목표로 해도 <strong>평균을 맞추려는 가구</strong>와 <strong>목표 미달 위험을 아주 낮추려는 가구</strong>의 출산 수는 다를 수 있다. 실제 감염병은 형제자매의 위험을 함께 높일 수 있어 독립 가정도 약하다. 생존확률 <span class="math-inline">\(s\)</span>가 높아졌다는 사실만으로 가구가 정확히 <span class="math-inline">\(k/s\)</span>명 낳는다고 예측할 수 없는 이유다.</p>
 </div></details>
-<details class="question"><summary>자녀 생존율의 상승은 왜 출생 수와 자녀당 교육투자를 함께 바꿀 수 있나?</summary><div class="question-answer"><p>앞의 <span class="math-inline">\(n=k/s\)</span>는 부모가 목표로 삼은 <strong>생존 자녀 수 <span class="math-inline">\(k\)</span></strong>를 맞출 때 생존확률 <span class="math-inline">\(s\)</span>가 높아지면 필요한 출생 수 <span class="math-inline">\(n\)</span>이 줄어드는 경로다. 교육은 다른 경로로 반응한다. 자녀 한 명의 교육 수준을 <span class="math-inline">\(q\)</span>라 하고, 투자 비용을 지금 지급하지만 교육의 장래 편익은 그 자녀가 성인기까지 살아야 얻는다고 하자. 생존했을 때의 편익을 <span class="math-inline">\(V(q)\)</span>, 투자 비용을 <span class="math-inline">\(c(q)\)</span>로 쓰면 예상 순편익은 <span class="math-inline">\(sV(q)-c(q)\)</span>다. 내부 최적점에서는</p>
-<div class="equation">\[sV'(q)=c'(q)\]</div>
-<p>가 된다. <strong>생존확률이 높아지면 같은 교육의 기대 한계편익이 커진다.</strong> 한계편익이 교육 수준과 함께 감소하고 한계비용이 일정하거나 증가한다면, 부모는 <span class="math-inline">\(q\)</span>를 더 높게 선택한다. 설명용으로 <span class="math-inline">\(V(q)=10q-q^2/2\)</span>, <span class="math-inline">\(c(q)=2q\)</span>라 두면 일차조건은 <span class="math-inline">\(s(10-q)=2\)</span>다. <span class="math-inline">\(s&gt;0.2\)</span>인 내부해에서 최적 교육 수준은 <span class="math-inline">\(q^*=10-2/s\)</span>다. <span class="math-inline">\(s=0.5\)</span>일 때 <span class="math-inline">\(q^*=6\)</span>, <span class="math-inline">\(s=0.8\)</span>일 때 <span class="math-inline">\(q^*=7.5\)</span>이며 이차미분 <span class="math-inline">\(-s&lt;0\)</span>으로 최대값임을 확인할 수 있다. <span class="math-inline">\(s\leq0.2\)</span>라면 <span class="math-inline">\(q=0\)</span>이 경계해다.</p>
-<p>두 계산을 함께 보면 생존 개선이 <strong>추가 출생에 대비할 필요</strong>를 줄이면서 <strong>살아남을 자녀의 교육 수익</strong>을 높일 수 있다. 출생과 교육이 같은 예산을 쓰므로 실제 선택은 소득·돌봄 시간·교육비와 생존 불확실성을 함께 넣어 결정해야 한다. 교육비를 생존 여부가 알려진 뒤에만 지불한다면 위의 <span class="math-inline">\(sV(q)-c(q)\)</span>라는 비용 구조도 달라진다. <a href="https://www.econ.umd.edu/sites/www.econ.umd.edu/files/pubs/jdefinal2.pdf">Kalemli-Ozcan의 사망·출산·인적자본 모형</a>은 생존 불확실성과 두 선택의 결합을 분석한다.</p>
+<details class="question"><summary>자녀 생존율의 상승은 왜 출생 수와 자녀당 교육투자를 함께 바꿀 수 있나?</summary><div class="question-answer"><p>먼저 출생 수 <span class="math-inline">\(n\)</span>, 자녀 한 명의 생존확률 <span class="math-inline">\(s\)</span>를 생각하자. 기대 생존 자녀 수는 <span class="math-inline">\(ns\)</span>이므로, 이를 목표 <span class="math-inline">\(k\)</span>에 맞추면 <span class="math-inline">\(n=k/s\)</span>다. 생존확률이 높아질수록 같은 <strong>기대 생존 자녀 수</strong>를 얻는 데 필요한 출생 수가 줄어든다.</p>
+<p>교육에는 기대 수익의 변화가 작용한다. 교육 수준을 <span class="math-inline">\(q\)</span>, 생존했을 때 얻는 편익을 <span class="math-inline">\(V(q)\)</span>, 지금 지급하는 비용을 <span class="math-inline">\(c(q)\)</span>라 하면 기대 순편익은 <span class="math-inline">\(sV(q)-c(q)\)</span>다. 이를 <span class="math-inline">\(q\)</span>로 미분한 값이 0인 내부 최적점에서는</p>
+<div class="equation">\[sV'(q)-c'(q)=0
+\quad\Longleftrightarrow\quad
+sV'(q)=c'(q).\]</div>
+<p>생존확률이 오르면 같은 교육 수준의 <strong>기대 한계편익</strong>이 커진다. 한계편익은 교육을 늘릴수록 작아지고 한계비용은 일정하거나 커진다면, 둘이 다시 같아지는 지점까지 교육을 늘리는 것이 유리하다.</p>
+<p><span class="math-inline">\(V(q)=10q-q^2/2\)</span>, <span class="math-inline">\(c(q)=2q\)</span>라는 예에서는 <span class="math-inline">\(V'(q)=10-q\)</span>, <span class="math-inline">\(c'(q)=2\)</span>다. 따라서 <span class="math-inline">\(s(10-q)=2\)</span>를 풀면 <span class="math-inline">\(q^*=10-2/s\)</span>다. 목적함수의 이차미분이 <span class="math-inline">\(-s&lt;0\)</span>이어서 내부해는 최대값이며, <span class="math-inline">\(q\geq0\)</span>을 적용하면 <span class="math-inline">\(q^*=\max(0,10-2/s)\)</span>가 된다. <span class="math-inline">\(s\)</span>가 0.5에서 0.8로 오를 때 교육은 6에서 7.5로 늘어난다.</p>
+<p>두 계산은 <strong>필요한 출생 수의 감소</strong>와 <strong>교육의 기대 수익 증가</strong>라는 경로를 각각 보여 준다. 실제 가구에서는 출생과 교육이 같은 예산을 쓰고 생존도 불확실하므로 두 선택을 함께 결정한다. 교육비도 생존을 확인한 뒤에만 낸다면 목적함수는 <span class="math-inline">\(s[V(q)-c(q)]\)</span>가 되어, 생존확률이 편익과 비용에 동시에 곱해진다. 이 경우 <span class="math-inline">\(s\)</span>만의 변화는 최적 교육 수준을 바꾸지 않는다. 비용을 언제 내는지가 중요한 이유다. <a href="https://www.econ.umd.edu/sites/www.econ.umd.edu/files/pubs/jdefinal2.pdf">사망·출산·인적자본의 결합 모형</a>.</p>
 </div></details>
 </div></section><section class="reading-section" id="r04"><div class="slide-heading"><span class="slide-index">READING / 04</span><h2>자녀의 수와 인적자본의 상충관계</h2></div><div class="reading-section-body"><p>각 자녀에게 기본 양육비 <span class="math-inline">\(c_0\)</span>와 교육 수준 <span class="math-inline">\(q\)</span>에 비례한 비용 <span class="math-inline">\(c_1q\)</span>가 든다고 하자. 부모 소득 <span class="math-inline">\(I\)</span>와 다른 소비 <span class="math-inline">\(C\)</span>의 예산제약은 다음과 같다.</p>
 <div class="equation">\[C+n(c_0+c_1q)\leq I.\]</div>
 <p>자녀가 <span class="math-inline">\(n\)</span>명일 때 교육 수준을 한 단위 높이는 총비용은 <span class="math-inline">\(nc_1\)</span>이다. 자녀 수가 많을수록 같은 교육 개선의 비용이 커진다. 반대로 교육을 더 많이 시키면 자녀 한 명의 비용 <span class="math-inline">\(c_0+c_1q\)</span>가 올라가 추가 출산의 비용도 커진다. 이 교차 비용이 quantity–quality trade-off의 기초다. 교육의 노동시장 보상이 커지면 <span class="math-inline">\(q\)</span>의 편익이 높아질 수 있다. 하지만 소득이 늘면 자녀 수에 대한 소득효과도 가능하므로 <strong>소득 상승만으로 출산 감소를 논리적으로 필연화할 수는 없다.</strong> 가격·기회비용·규범과 정책이 함께 바뀐다.</p>
-<details class="question"><summary>모형의 ‘자녀의 질’ $q$는 무엇을 측정하나?</summary><div class="question-answer"><p>이 모형의 <span class="math-inline">\(q\)</span>는 <strong>자녀 한 명에게 제공하는 교육·건강·돌봄의 수준</strong>을 압축한 변수다. ‘질’이라는 관행적 명칭은 아이의 인간적 가치를 평가하지 않는다. 예산식의 <span class="math-inline">\(nc_1q\)</span>는 자녀 수가 <span class="math-inline">\(n\)</span>명일 때 1인당 투자비가 모든 자녀에게 반복됨을 나타낸다. 실제 자료에서 교육비를 <span class="math-inline">\(q\)</span>의 대리변수로 쓰면 지역별 학교 가격과 공교육 접근성 때문에 같은 지출액도 다른 학습 경험을 뜻할 수 있다. 무급 돌봄·건강·안전도 지출액만으로 측정되지 않는다. 따라서 실증분석에서는 <strong>투입 비용</strong>과 <strong>자녀가 얻은 인적자본 성과</strong>를 따로 정의해야 한다. <a href="https://www.journals.uchicago.edu/doi/abs/10.1086/260166">Becker–Lewis의 원 논문</a></p>
+<details class="question"><summary>모형의 ‘자녀의 질’은 무엇을 측정하나?</summary><div class="question-answer"><p>경제학의 이 모형에서 <strong>‘자녀의 질’은 자녀 한 명에게 제공하는 교육·건강·돌봄의 수준</strong>을 가리킨다. 이를 <span class="math-inline">\(q\)</span>로 묶어 나타내며, 앞의 계산에서는 자녀당 교육 수준으로 구체화했다. 자녀가 <span class="math-inline">\(n\)</span>명이고 교육 한 단위의 비용이 <span class="math-inline">\(c_1\)</span>이면 총교육비는 <span class="math-inline">\(nc_1q\)</span>다. 자녀당 투자를 늘릴 때 그 비용이 모든 자녀에게 반복된다는 뜻이다.</p>
+<p>실증 자료에서는 <strong>지출과 얻어진 인적자본 성과</strong>를 구분한다. 같은 교육비도 지역의 학교 가격과 공교육 접근성에 따라 다른 교육 경험으로 이어질 수 있다. 무급 돌봄과 건강·안전 역시 지출액에 충분히 잡히지 않는다. 따라서 비용 자료는 가구의 부담을, 교육·건강 지표는 자녀가 얻은 성과를 설명하는 데 사용한다. <a href="https://www.journals.uchicago.edu/doi/abs/10.1086/260166">Becker–Lewis의 원 논문</a>.</p>
 </div></details>
-<details class="question"><summary>예산제약에 부모의 선택을 더하면 교육 투자의 편익이 커질 때 자녀 수가 줄어드는 과정을 유도할 수 있나?</summary><div class="question-answer"><p>한 가지 <strong>설명용 모형</strong>을 완전히 풀어 보자. 다른 소비 <span class="math-inline">\(C\)</span>, 자녀 수 <span class="math-inline">\(n\)</span>, 자녀당 교육 수준 <span class="math-inline">\(q\)</span>가 모두 양수이고 부모의 목적함수가 <span class="math-inline">\(U=\ln C+\beta\ln n+\gamma\ln q\)</span>라고 하자. <span class="math-inline">\(\beta&gt;\gamma&gt;0\)</span>이며 교육의 기대 편익이 커지면 <span class="math-inline">\(\gamma\)</span>가 높아진다고 단순화한다. 예산은 <span class="math-inline">\(C+n(c_0+c_1q)=I\)</span>이고 <span class="math-inline">\(c_0,c_1&gt;0\)</span>이다. 자녀 한 명의 기본 비용은 <span class="math-inline">\(c_0\)</span>, 교육 수준 한 단위의 추가 비용은 <span class="math-inline">\(c_1\)</span>이다.</p>
-<p>예산을 만족하는 내부 최적점의 라그랑주 승수를 <span class="math-inline">\(\lambda\)</span>라 하면 세 일차조건은 다음과 같다. 왼쪽은 각 선택의 한계효용, 오른쪽은 예산의 그림자 가격을 곱한 한계비용이다.</p>
-<div class="equation">\[\frac{1}{C}=\lambda,\qquad
-\frac{\beta}{n}=\lambda(c_0+c_1q),\qquad
-\frac{\gamma}{q}=\lambda n c_1.\]</div>
-<p>첫 조건으로 <span class="math-inline">\(\lambda=1/C\)</span>를 대입한다. 둘째 식에 <span class="math-inline">\(nC\)</span>, 셋째 식에 <span class="math-inline">\(qC\)</span>를 곱하면 <span class="math-inline">\(\beta C=n(c_0+c_1q)\)</span>와 <span class="math-inline">\(\gamma C=nc_1q\)</span>가 된다. 두 식의 차이 <span class="math-inline">\((\beta-\gamma)C=nc_0\)</span>는 <strong>자녀 수에 따른 기본 비용 몫</strong>을, 둘째 식에서 이 차이를 뺀 <span class="math-inline">\(\gamma C=nc_1q\)</span>는 <strong>교육 비용 몫</strong>을 나타낸다. 그러므로 예산은 <span class="math-inline">\(I=C+(\beta-\gamma)C+\gamma C=(1+\beta)C\)</span>가 된다. 이를 다시 대입하면 선택값을 구할 수 있다.</p>
-<div class="equation">\[C=\frac{I}{1+\beta},\qquad
-n=\frac{(\beta-\gamma)I}{(1+\beta)c_0},\qquad
-q=\frac{\gamma c_0}{(\beta-\gamma)c_1}.\]</div>
-<p>숫자로 점검해 보자. <span class="math-inline">\(I=120\)</span>, <span class="math-inline">\(c_0=10\)</span>, <span class="math-inline">\(c_1=2\)</span>, <span class="math-inline">\(\beta=2\)</span>, <span class="math-inline">\(\gamma=1\)</span>이면 <span class="math-inline">\(C=40\)</span>, <span class="math-inline">\(n=4\)</span>, <span class="math-inline">\(q=5\)</span>여서 <span class="math-inline">\(40+4(10+2\cdot5)=120\)</span>으로 예산이 맞는다. 소득과 비용은 그대로 두고 <span class="math-inline">\(\gamma=1.5\)</span>가 되면 <span class="math-inline">\(C=40\)</span>, <span class="math-inline">\(n=2\)</span>, <span class="math-inline">\(q=15\)</span>로 바뀌며 <span class="math-inline">\(40+2(10+2\cdot15)=120\)</span>이다.</p>
-<p>이 <strong>특정 모형</strong>에서는 <span class="math-inline">\(I,\beta,c_0,c_1\)</span>을 고정하고 <span class="math-inline">\(\gamma\)</span>가 오를 때 <span class="math-inline">\(n\)</span>은 줄고 <span class="math-inline">\(q\)</span>는 오른다. 반면 <span class="math-inline">\(\gamma\)</span>를 고정하고 소득 <span class="math-inline">\(I\)</span>만 오르면 <span class="math-inline">\(n\)</span>은 늘고 <span class="math-inline">\(q\)</span>는 그대로다. 교육 보상의 변화와 소득의 변화가 서로 다른 비교정태를 낳는다. 출생 수를 연속 변수로 두고 교육 편익을 <span class="math-inline">\(\gamma\)</span> 하나로 표현했으므로, 실제 가족·정책을 분석할 때에는 자녀 수의 정수 제약과 제도적 조건을 다시 넣어야 한다.</p>
+<details class="question"><summary>교육을 더 중시하면 자녀 수와 교육투자는 어떻게 바뀌나?</summary><div class="question-answer"><p>다른 소비 <span class="math-inline">\(C\)</span>, 자녀 수 <span class="math-inline">\(n\)</span>, 자녀당 교육 수준 <span class="math-inline">\(q\)</span>를 선택하는 모형을 생각하자. 비교정태를 계산하기 위해 세 변수를 연속적인 양수로 두고, 효용과 예산을 다음처럼 정한다.</p>
+<div class="equation">\[\begin{aligned}
+U&amp;=\ln C+\beta\ln n+\gamma\ln q,\\
+C+n(c_0+c_1q)&amp;=I.
+\end{aligned}\]</div>
+<p><span class="math-inline">\(I\)</span>는 소득, <span class="math-inline">\(c_0\)</span>는 자녀 한 명의 기본 비용, <span class="math-inline">\(c_1\)</span>은 교육 한 단위의 비용이다. <span class="math-inline">\(\beta&gt;\gamma&gt;0\)</span>으로 두며, <span class="math-inline">\(\gamma\)</span>는 부모가 교육을 얼마나 중시하는지를 나타낸다. 교육의 보상이 커지는 상황을 여기서는 <span class="math-inline">\(\gamma\)</span>의 상승으로 단순화한다.</p>
+<p>예산의 한 단위가 주는 가치를 <span class="math-inline">\(\lambda\)</span>라 하면, 라그랑주 함수는 <span class="math-inline">\(U+\lambda[I-C-n(c_0+c_1q)]\)</span>다. 각각 <span class="math-inline">\(C,n,q\)</span>로 미분하면</p>
+<div class="equation">\[\begin{aligned}
+\frac1C&amp;=\lambda,\\
+\frac\beta n&amp;=\lambda(c_0+c_1q),\\
+\frac\gamma q&amp;=\lambda nc_1.
+\end{aligned}\]</div>
+<p>자녀를 한 명 더 낳을 때에는 기본 비용과 교육비가 함께 들고, 교육을 한 단위 높일 때에는 기존 자녀 <span class="math-inline">\(n\)</span>명 모두에게 비용이 든다. 두 선택의 한계비용이 서로 연결되는 부분이다.</p>
+<p><span class="math-inline">\(\lambda=1/C\)</span>를 대입한 뒤 둘째 식에 <span class="math-inline">\(nC\)</span>, 셋째 식에 <span class="math-inline">\(qC\)</span>를 곱하면 <span class="math-inline">\(\beta C=n(c_0+c_1q)\)</span>, <span class="math-inline">\(\gamma C=nc_1q\)</span>다. 두 식을 빼면 기본 양육비는 <span class="math-inline">\(nc_0=(\beta-\gamma)C\)</span>다. 이를 예산에 넣으면 <span class="math-inline">\(I=C+\beta C\)</span>이므로</p>
+<div class="equation">\[\begin{aligned}
+C&amp;=\frac{I}{1+\beta},\\
+n&amp;=\frac{(\beta-\gamma)I}{(1+\beta)c_0},\\
+q&amp;=\frac{\gamma c_0}{(\beta-\gamma)c_1}.
+\end{aligned}\]</div>
+<p>마지막 식은 <span class="math-inline">\(q=\gamma C/(nc_1)\)</span>에 앞의 <span class="math-inline">\(C,n\)</span>을 넣어 얻는다. <span class="math-inline">\(I=120\)</span>, <span class="math-inline">\(c_0=10\)</span>, <span class="math-inline">\(c_1=2\)</span>, <span class="math-inline">\(\beta=2\)</span>인 경우를 비교하면 다음과 같다.</p>
+<table>
+<thead>
+<tr>
+<th>교육의 비중 <span class="math-inline">\(\gamma\)</span></th>
+<th>소비 <span class="math-inline">\(C\)</span></th>
+<th>자녀 수 <span class="math-inline">\(n\)</span></th>
+<th>자녀당 교육 <span class="math-inline">\(q\)</span></th>
+<th>총자녀 지출 <span class="math-inline">\(n(c_0+c_1q)\)</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>40</td>
+<td>4</td>
+<td>5</td>
+<td>80</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>40</td>
+<td>2</td>
+<td>15</td>
+<td>80</td>
+</tr>
+</tbody></table>
+<p>이 모형에서 <span class="math-inline">\(\gamma\)</span>가 오르면 같은 자녀 지출 안에서 <strong>기본 양육비의 몫이 줄고 교육비의 몫이 커진다.</strong> 자녀당 교육을 늘릴수록 추가 자녀의 비용도 커져 자녀 수가 줄어드는 것이다. 반면 선호와 비용을 그대로 두고 <span class="math-inline">\(I\)</span>만 높이면 <span class="math-inline">\(n\)</span>은 늘고 <span class="math-inline">\(q\)</span>는 그대로다. 교육의 상대적 가치가 바뀌는 효과와 소득만 증가하는 효과가 구분된다.</p>
 </div></details>
 <details class="question"><summary>자녀 수와 교육비의 상관관계는 모형을 어떻게 검증하는가?</summary><div class="question-answer"><p>예산식은 소득과 다른 소비를 고정할 때 자녀 수가 늘수록 자녀당 교육에 쓸 수 있는 몫이 줄어드는 기제를 보여 준다. 실제 가구에서는 소득, 교육 선호, 노동시간이 출산과 교육비를 함께 결정한다. 예를 들어 교육을 중시하는 부모가 처음부터 적은 자녀를 선택했다면, 작은 가족의 높은 교육비는 선택의 결과일 수 있다. 자료에서는 비교 집단의 소득과 환경을 맞추고, 보육비나 학교 접근성처럼 외부에서 달라진 조건이 출산과 교육투자에 미친 영향을 추적한다. 두 선택에 공통으로 작용하는 요인을 어떻게 처리했는지가 모형의 검증력을 좌우한다.</p>
 </div></details>
 </div></section><section class="reading-section" id="r05"><div class="slide-heading"><span class="slide-index">READING / 05</span><h2>여성 교육과 시간의 기회비용</h2></div><div class="reading-section-body"><p>출산·양육에 필요한 시간을 <span class="math-inline">\(h\)</span>시간, 시장에서 벌 수 있는 시간당 임금을 <span class="math-inline">\(w_f\)</span>라고 하면 시간 기회비용은 <span class="math-inline">\(w_fh\)</span>다. 교육이 <span class="math-inline">\(w_f\)</span>를 높이면 이 비용이 커진다. 보육 서비스와 가족의 돌봄 분담은 부모가 직접 투입해야 할 <span class="math-inline">\(h\)</span>를 줄인다.</p>
-<details class="question"><summary>여성 임금 상승의 대체효과와 소득효과는 어떻게 작용하나?</summary><div class="question-answer"><p>시간 제약을 넣어 두 효과를 분리해 보자. 부모가 사용할 수 있는 시간 <span class="math-inline">\(T\)</span> 중 자녀 한 명에 <span class="math-inline">\(h\)</span>시간을 쓰고 나머지를 임금 <span class="math-inline">\(w\)</span>로 일한다고 하자. 다른 소득이 <span class="math-inline">\(I\)</span>, 자녀 한 명의 물품비가 <span class="math-inline">\(c\)</span>이면 소비 <span class="math-inline">\(C\)</span>와 자녀 수 <span class="math-inline">\(n\)</span>의 예산은 <span class="math-inline">\(C+n(c+wh)=I+wT\)</span>다. 임금 상승은 자녀 한 명의 <strong>시간 기회비용</strong> <span class="math-inline">\(wh\)</span>를 올리는 동시에 가구의 잠재 소득 <span class="math-inline">\(I+wT\)</span>도 높인다.</p>
-<p>설명용 효용 <span class="math-inline">\(U=\ln C+\beta\ln n\)</span>을 최대화하면 일차조건 <span class="math-inline">\(\beta/n=(c+wh)/C\)</span>와 예산식에서 <span class="math-inline">\(n=\beta(I+wT)/[(1+\beta)(c+wh)]\)</span>을 얻는다. 양변의 로그를 임금으로 미분하면 <span class="math-inline">\(\partial\ln n/\partial w=T/(I+wT)-h/(c+wh)\)</span>다. 첫 항은 <strong>잠재 소득 증가</strong>, 둘째 항은 <strong>자녀 한 명의 시간비용 증가</strong>가 출산 선택에 미치는 경로다. 시간이 값비싸질수록 부모가 돌봄을 시장노동이나 외부 보육으로 대체할 유인이 생긴다.</p>
-<p><span class="math-inline">\(T=100\)</span>, <span class="math-inline">\(h=10\)</span>, <span class="math-inline">\(c=20\)</span>, <span class="math-inline">\(\beta=1\)</span>에서 임금이 1에서 2로 오를 때, 다른 소득 <span class="math-inline">\(I=100\)</span>이면 <span class="math-inline">\(n\)</span>은 약 3.33에서 3.75로 늘고 <span class="math-inline">\(I=300\)</span>이면 약 6.67에서 6.25로 줄어든다. 이 모형은 자녀 수를 연속 변수로 두고 돌봄 외 시간을 모두 임금노동에 쓰는 예시다. 보육과 돌봄 분담은 <span class="math-inline">\(h\)</span>를, 육아휴직과 복직 제도는 출산 뒤 일할 수 있는 시간을 바꾼다. 교육은 건강 지식과 가구 내 협상력에도 작용한다. <a href="https://www.nber.org/books-and-chapters/demographic-and-economic-change-developed-countries/economic-analysis-fertility">Becker의 출산 선택 분석</a> · <a href="https://www.journals.uchicago.edu/doi/10.1086/260152">Willis의 출산·노동공급 모형</a>.</p>
+<details class="question"><summary>여성 임금 상승의 대체효과와 소득효과는 어떻게 작용하나?</summary><div class="question-answer"><p>임금이 오르면 돌봄에 쓰는 시간의 기회비용이 커진다. 같은 효용을 유지하도록 소득을 보전해 비교할 때, 비싸진 돌봄 시간을 줄이려는 힘이 <strong>대체효과</strong>다. 한편 실제로 일하는 시간에서 얻는 소득도 늘어난다. 자녀를 정상재로 보는 모형에서는 이 <strong>소득효과</strong>가 자녀 수를 늘리는 방향으로 작용한다.</p>
+<p>자녀 수 <span class="math-inline">\(n\)</span>을 연속 변수로 두어 두 효과를 합한 결과를 계산해 보자. 쓸 수 있는 총시간은 <span class="math-inline">\(T\)</span>, 자녀 한 명의 돌봄 시간은 <span class="math-inline">\(h\)</span>, 시간당 임금은 <span class="math-inline">\(w\)</span>, 다른 소득은 <span class="math-inline">\(I\)</span>, 자녀 한 명의 물품비는 <span class="math-inline">\(c\)</span>라 하자. 돌봄 외 시간을 모두 일에 쓰면 소비는 <span class="math-inline">\(C=I+w(T-hn)-cn\)</span>이다. 이를 정리하면</p>
+<div class="equation">\[C+(c+wh)n=I+wT.\]</div>
+<p>자녀 한 명의 전체 비용을 <span class="math-inline">\(p=c+wh\)</span>, 가구의 잠재소득을 <span class="math-inline">\(M=I+wT\)</span>라 쓰자. 효용 <span class="math-inline">\(U=\ln C+\beta\ln n\)</span>을 최대화하는 내부해에서는 <span class="math-inline">\(\beta/n=p/C\)</span>, 곧 <span class="math-inline">\(pn=\beta C\)</span>다. 이를 예산 <span class="math-inline">\(C+pn=M\)</span>에 넣으면</p>
+<div class="equation">\[n=\frac{\beta M}{(1+\beta)p}
+=\frac{\beta(I+wT)}{(1+\beta)(c+wh)}.\]</div>
+<p>임금은 분자의 잠재소득과 분모의 자녀 비용을 동시에 바꾼다. 몫의 미분법을 적용하면</p>
+<div class="equation">\[\begin{aligned}
+\frac{dn}{dw}
+&amp;=\frac{\beta}{1+\beta}\frac{T(c+wh)-h(I+wT)}{(c+wh)^2}\\
+&amp;=\frac{\beta(Tc-hI)}{(1+\beta)(c+wh)^2}.
+\end{aligned}\]</div>
+<p>따라서 이 모형의 총효과는 <span class="math-inline">\(Tc-hI\)</span>의 부호에 달려 있다. <span class="math-inline">\(T=100\)</span>, <span class="math-inline">\(h=10\)</span>, <span class="math-inline">\(c=20\)</span>, <span class="math-inline">\(\beta=1\)</span>에서 임금이 1에서 2로 오르면, <span class="math-inline">\(I=100\)</span>일 때 <span class="math-inline">\(n\)</span>은 약 3.33에서 3.75로 늘고 <span class="math-inline">\(I=300\)</span>일 때에는 약 6.67에서 6.25로 줄어든다. 다른 소득이 클수록 임금 상승이 가구 소득을 늘리는 상대적 효과가 작아지는 반면, 돌봄 시간의 비용은 계속 오른다.</p>
+<p>이 계산은 <span class="math-inline">\(hn&lt;T\)</span>여서 시장노동도 하는 내부해를 다룬다. 보육과 돌봄 분담은 <span class="math-inline">\(h\)</span>를, 육아휴직·복직 제도는 출산 뒤의 취업 가능성을 바꾸므로 실제 반응은 이 조건들에 따라 달라진다. <a href="https://www.nber.org/books-and-chapters/demographic-and-economic-change-developed-countries/economic-analysis-fertility">Becker의 출산 선택 분석</a> · <a href="https://www.journals.uchicago.edu/doi/10.1086/260152">Willis의 출산·노동공급 모형</a>.</p>
 </div></details>
 </div></section><section class="reading-section" id="r06"><div class="slide-heading"><span class="slide-index">READING / 06</span><h2>혼인과 출산 시기의 변화</h2></div><div class="reading-section-body"><p>첫 출산 연령이 늦어지는 기간에는 각 연령의 출생 건수가 일시적으로 줄어 기간 TFR이 크게 낮아질 수 있다. 나중에 출산이 회복되는 정도에 따라 완결 출산율은 다르게 움직인다. 역사 비교에서는 혼인율, 혼인 연령, 비혼 출산의 규칙, 피임 기술을 함께 살펴야 한다. “혼인 지연”을 단순한 선호 변화로만 볼 수 없고 주거·고용의 제약도 중요하다.</p>
 <details class="question"><summary>혼인 비중 변화는 전체 출산율에 어떻게 반영되는가?</summary><div class="question-answer"><p>연령 <span class="math-inline">\(a\)</span> 여성 중 혼인한 비중을 <span class="math-inline">\(p_a\)</span>, 혼인한 여성과 그렇지 않은 여성의 연간 출산율을 각각 <span class="math-inline">\(f_a^M\)</span>, <span class="math-inline">\(f_a^U\)</span>라고 하면 전체 연령별 출산율은 <span class="math-inline">\(f_a=p_af_a^M+(1-p_a)f_a^U\)</span>다. 예컨대 같은 연령에서 <span class="math-inline">\(f_a^M=0.10\)</span>, <span class="math-inline">\(f_a^U=0.01\)</span>이 변하지 않아도 혼인 비중이 0.8에서 0.5로 떨어지면 전체 <span class="math-inline">\(f_a\)</span>는 <span class="math-inline">\(0.8(0.10)+0.2(0.01)=0.082\)</span>에서 <span class="math-inline">\(0.5(0.10)+0.5(0.01)=0.055\)</span>로 내려간다. 이때 TFR 하락은 <strong>혼인 구성의 변화</strong>로 설명된다. 실제 자료에서는 혼인 상태별 출산 행동과 동거·재혼·혼인 기간도 따로 확인해야 한다.</p>
