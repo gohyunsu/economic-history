@@ -2,12 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import { marked } from 'marked';
+import { readExam, renderExam } from './exam.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const docs = path.join(root, 'docs');
 const assetVersion = file => createHash('sha256').update(fs.readFileSync(path.join(docs,'assets',file))).digest('hex').slice(0,10);
 const cssVersion = assetVersion('site.css');
 const scriptVersion = assetVersion('site.js');
+const examScriptVersion = assetVersion('exam.js');
 const title = '경제사';
 const meta = [
   {id:'260902', title:'강의 개요와 학습 안내', short:'장기사·분류사·학습 경로', color:'blue', intro:'경제생활과 제도의 변화를 긴 시간에서 읽는 강의의 시각, 주차별 학습 경로, 참고 교재와 평가 방식을 정리한다.'},
@@ -20,6 +22,7 @@ const meta = [
   {id:'261104', title:'후발 공업화와 세계경제의 재편', short:'프랑스·독일·미국·국제무역', color:'teal', intro:'프랑스·독일·미국의 공업화 경로를 비교하고, 대기업의 형성부터 국제무역·자본 이동의 구조까지 연결한다.'},
   {id:'261118', title:'화폐·금융과 기업조직', short:'은행·주식회사·금본위제', color:'amber', intro:'교환의 매개인 화폐에서 은행과 기업조직, 국제 금본위제까지 자금과 지급을 조직하는 제도의 변화를 연결한다.'},
   {id:'261125', title:'제국주의에서 대공황까지', short:'식민지·전간기 금융·뉴딜', color:'blue', intro:'제국 팽창과 세계대전이 만든 국제 채무·통화 구조를 따라 대공황의 전파와 뉴딜의 대응을 살펴본다.'},
+  {id:'261202', title:'전후 재건과 현대 세계경제', short:'브레턴 우즈·황금기·시장 통합', color:'teal', intro:'전시 동원에서 전후 재건으로 이어지는 과정을 짚고, 국제 통화·무역 질서와 고도성장이 어떻게 형성되고 바뀌었는지 살펴본다.'},
 ];
 const readings = [
   {id:'mccloskey', date:'260909', title:'Does the Past Have Useful Economics?', author:'D. N. McCloskey · 1976', source:'https://ideas.repec.org/a/aea/jeclit/v14y1976i2p434-61.html'},
@@ -31,6 +34,7 @@ const readings = [
   {id:'mortality-transition', date:'260916', title:'사망률 변천', author:'한국의 경제발전과 인구변동 · 3차시', source:'https://youtu.be/953x7Le4PnY'},
   {id:'fertility-transition', date:'260916', title:'출생률 변천', author:'한국의 경제발전과 인구변동 · 4차시', source:'https://youtu.be/d1JINF3af34'},
   {id:'ferguson', date:'261007', title:'The 6 killer apps of prosperity', author:'Niall Ferguson · TEDGlobal 2011', source:'https://www.ted.com/talks/niall_ferguson_the_6_killer_apps_of_prosperity', format:'video', embed:'https://embed.ted.com/talks/niall_ferguson_the_6_killer_apps_of_prosperity'},
+  {id:'industrial-revolution-video', date:'261028', title:'영국의 산업혁명', author:'이철희 · 서울대학교 경제학부 · 2021', source:'https://m.naver.com/shorts/?seedMediaId=44B0C2C3A9F3410EF27FCEDDE8B2DD1CF103&serviceType=NTV', format:'video', embed:'https://clip-viewer.naver.com/oembed/?seedMediaId=44B0C2C3A9F3410EF27FCEDDE8B2DD1CF103&mediaType=LONG_FORM&serviceType=NTV', videoTitle:'영국의 산업혁명 - 서울대학교 경제학부 이철희 교수 풀강연'},
   {id:'clark', date:'261028', title:'A Farewell to Alms · Chapter 1', author:'Gregory Clark · 2007 · pp. 1–16', source:'https://faculty.econ.ucdavis.edu/faculty/gclark/Farewell%20to%20Alms/FTA-chapter1.pdf'},
   {id:'yang', date:'261104', title:'프랑스·독일의 공업화와 금융제도', author:'양동휴 · 『경제사 산책』 · pp. 95–100, 132–134', source:'https://m.yes24.com/goods/detail/2706947', originalLinkLabel:'자료 정보 보기', originalQualityNote:'정확한 인용은 인쇄본의 해당 쪽과 대조하세요.'},
 ];
@@ -91,7 +95,8 @@ function htmlWithMath(markdown) {
 const mathjax=`<script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']],displayMath:[['\\\\[','\\\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>`;
 const navCards=current=>lectures.map(c=>`<a class="chapter-link ${current===c.id?'is-current':''}" href="../lecture/${c.id}.html"><span class="chapter-num">${c.id.slice(2)}</span><span><strong>${esc(c.title)}</strong><small>${esc(c.short)}</small></span><span class="chapter-count">${c.count}</span></a>`).join('');
 function shell(pageTitle,body,prefix=''){
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="경제사 슬라이드별 학습 가이드"><title>${esc(pageTitle)} · 경제사</title><link rel="stylesheet" href="${prefix}assets/site.css?v=${cssVersion}">${mathjax}</head><body data-prefix="${prefix}"><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><a class="brand" href="${prefix}index.html"><span class="brand-mark">∂</span><span class="brand-title">경제사 <b>가이드</b></span></a><span class="header-divider"></span><span class="header-subtitle">슬라이드별 학습 가이드</span><button type="button" class="search-trigger" data-search-trigger aria-label="전체 검색 열기"><span>⌕</span> 검색 <kbd>/</kbd></button></header>${body}<dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog><dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">슬라이드와 읽기 해설을 함께 검색합니다. Esc로 닫기</p></div></dialog><script src="${prefix}assets/search-index.js"></script><script src="${prefix}assets/site.js?v=${scriptVersion}"></script></body></html>`;
+  const examNav=`<a class="exam-nav-link" href="${prefix}exam.html"${pageTitle==='기말 예상 문제'?' aria-current="page"':''}>기말 대비</a>`;
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="경제사 슬라이드별 학습 가이드"><title>${esc(pageTitle)} · 경제사</title><link rel="stylesheet" href="${prefix}assets/site.css?v=${cssVersion}">${mathjax}</head><body data-prefix="${prefix}"><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><a class="brand" href="${prefix}index.html"><span class="brand-mark">∂</span><span class="brand-title">경제사 <b>가이드</b></span></a><span class="header-divider"></span><span class="header-subtitle">슬라이드별 학습 가이드</span>${examNav}<button type="button" class="search-trigger" data-search-trigger aria-label="전체 검색 열기"><span>⌕</span> 검색 <kbd>/</kbd></button></header>${body}<dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog><dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">슬라이드와 읽기 해설을 함께 검색합니다. Esc로 닫기</p></div></dialog><script src="${prefix}assets/search-index.js"></script><script src="${prefix}assets/site.js?v=${scriptVersion}"></script></body></html>`;
 }
 function sidebar(c){return `<aside class="sidebar"><a class="sidebar-home" href="../index.html">← 전체 목차</a><div class="sidebar-label">슬라이드 묶음</div><nav aria-label="슬라이드 묶음 목록" class="chapter-nav">${navCards(c.id)}</nav><div class="sidebar-label sidebar-label-slides">이 자료의 슬라이드</div><nav aria-label="슬라이드 목차" class="slide-nav">${c.slides.map(s=>`<a href="#s${String(s.number).padStart(3,'0')}" data-slide-link="${String(s.number).padStart(3,'0')}"><span>${String(s.number).padStart(2,'0')}</span>${esc(s.title)}</a>`).join('')}</nav></aside>`;}
 function writeIndex(){
@@ -124,7 +129,7 @@ function writeReading(r){
   const originalButton=isTextReading?`<button type="button" class="original-text-trigger" data-original-open>원문 텍스트 창 열기 ↗</button>`:'';
   const originalDialog=isTextReading?`<dialog id="original-text-dialog" class="original-dialog" data-reading-id="${r.id}"><div class="original-panel"><header class="original-panel-header"><div><span class="slide-index">ORIGINAL TEXT</span><h2>${esc(r.title)}</h2></div><button type="button" class="dialog-close" data-original-close aria-label="원문 텍스트 창 닫기">×</button></header><p class="original-file-note">쪽별로 원문을 읽고, 텍스트를 선택하거나 본문에서 검색할 수 있습니다. <a href="${esc(r.source)}" target="_blank" rel="noopener">${esc(r.originalLinkLabel||'원문 자료 보기')} ↗</a></p><div class="original-status" data-original-status role="status">원문 텍스트를 불러오는 중입니다.</div><div class="original-controls"><button type="button" data-original-prev aria-label="이전 쪽">←</button><label>원문 쪽 <select data-original-page aria-label="원문 쪽 선택"></select></label><button type="button" data-original-next aria-label="다음 쪽">→</button><label class="original-search-label">본문 검색 <input type="search" data-original-search placeholder="원문에서 검색" aria-label="원문 본문 검색"></label></div><div class="original-matches" data-original-matches aria-live="polite"></div><div class="original-page-view" data-original-view tabindex="0"></div><p class="original-quality-note">${esc(r.originalQualityNote||'정확한 인용은 원문 PDF와 대조하세요.')}</p></div></dialog>`:'';
   const diagram=r.id==='demographic-transition'?'<figure class="concept-figure reading-diagram"><img src="../assets/diagrams/demographic-transition.svg" alt="사망률이 먼저 낮아지고 출생률이 뒤이어 낮아지는 인구변천 도식"><figcaption>곡선 사이의 간격이 자연증가율을 결정한다. 각 나라의 실제 전환 시기와 속도는 다르다.</figcaption></figure>':'';
-  const video=r.embed?`<section class="reading-video" aria-label="강연 영상"><div class="reading-video-heading"><span class="slide-index">WATCH THE TALK</span><span>Niall Ferguson · TEDGlobal 2011</span></div><div class="reading-video-frame"><iframe src="${esc(r.embed)}" title="Niall Ferguson: The 6 killer apps of prosperity — TEDGlobal 2011" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p>영상을 재생하며 아래의 주제별 해설을 함께 읽을 수 있습니다.</p></section>`:'';
+  const video=r.embed?`<section class="reading-video" aria-label="강연 영상"><div class="reading-video-heading"><span class="slide-index">WATCH THE TALK</span><span>${esc(r.author)}</span></div><div class="reading-video-frame"><iframe src="${esc(r.embed)}" title="${esc(r.videoTitle||r.title)}" loading="lazy" allow="autoplay; clipboard-write; web-share; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>`:'';
   const sections=r.markdown.trim().split(/(?=^## )/m);
   const headings=sections.map(section=>{
     const heading=section.match(/^## (.+)\r?\n/);
@@ -141,7 +146,10 @@ function writeReading(r){
   fs.writeFileSync(path.join(docs,'reading',`${r.id}.html`),shell(r.title,body,'../'));
 }
 fs.mkdirSync(path.join(docs,'lecture'),{recursive:true});fs.mkdirSync(path.join(docs,'reading'),{recursive:true});fs.mkdirSync(path.join(docs,'assets'),{recursive:true});
+const examTopics=readExam(root);
 writeIndex();lectures.forEach(writeLecture);readingDocs.forEach(writeReading);
+const examPage=renderExam(examTopics,htmlWithMath,esc)+`<script type="module" src="assets/exam.js?v=${examScriptVersion}"></script>`;
+fs.writeFileSync(path.join(docs,'exam.html'),shell('기말 예상 문제',examPage));
 const indexText=markdown=>markdown.replace(/^:::question /gm,'').replace(/^:::[ \t]*$/gm,'').replace(/<[^>]+>|\$\$?/g,' ').replace(/[*_`#|\\]/g,' ').replace(/\s+/g,' ');
 const search=[...lectures.flatMap(c=>c.slides.map(s=>({url:`lecture/${c.id}.html#s${String(s.number).padStart(3,'0')}`,chapterTitle:c.title,slide:String(s.number),title:s.title,text:indexText(s.markdown)}))),...readingDocs.map(r=>({url:`reading/${r.id}.html`,chapterTitle:'읽기 자료',slide:'읽기',title:r.title,text:indexText(r.markdown)}))];
 fs.writeFileSync(path.join(docs,'assets','search-index.js'),`window.GUIDE_SEARCH=${JSON.stringify(search)};\n`);

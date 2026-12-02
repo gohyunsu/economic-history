@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {readExam} from './exam.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
 const docs=path.join(root,'docs');
@@ -74,7 +75,8 @@ for(const [id,expectedNumbers] of Object.entries({
   if(shortLines.length>expectedNumbers.length*12)errors.push(`${id}: excessive PDF line breaks remain (${shortLines.length})`);
 }
 
-for(const name of [...lectures.map(x=>`lecture/${x}`),...readings.map(x=>`reading/${x}`),'index.html']){
+const targets = new Map();
+for(const name of [...lectures.map(x=>`lecture/${x}`),...readings.map(x=>`reading/${x}`),'index.html','exam.html']){
   const file=path.join(docs,name);
   const html=fs.readFileSync(file,'utf8');
   if(html.includes('study-guide.pdf')||html.includes('class="pdf-link"'))errors.push(`Obsolete PDF link: ${name}`);
@@ -84,9 +86,17 @@ for(const name of [...lectures.map(x=>`lecture/${x}`),...readings.map(x=>`readin
   const prefix=path.dirname(file);
   for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){
     const ref=match[1];
-    if(/^(?:https?:|#|data:|mailto:)/.test(ref))continue;
+    if(/^(?:https?:|data:|mailto:)/.test(ref))continue;
     const local=decodeURIComponent(ref.split(/[?#]/)[0]);
-    if(!fs.existsSync(path.resolve(prefix,local)))errors.push(`Broken local link: ${name} -> ${ref}`);
+    const destination=local?path.resolve(prefix,local):file;
+    if(!fs.existsSync(destination))errors.push(`Broken local link: ${name} -> ${ref}`);
+    else if(name==='exam.html'&&ref.includes('#')){
+      if(!targets.has(destination)){
+        const source=fs.readFileSync(destination,'utf8');
+        targets.set(destination,new Set([...source.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1])));
+      }
+      if(!targets.get(destination).has(ref.split('#')[1]))errors.push('Broken review target: '+ref);
+    }
   }
 }
 
@@ -94,21 +104,32 @@ for(const dir of ['docs','content']){
   const walk=p=>{for(const item of fs.readdirSync(p,{withFileTypes:true})){
     const full=path.join(p,item.name);
     if(item.isDirectory())walk(full);
-    else if(/\.(m4a|mp3|pptx?|pdf)$/i.test(item.name))errors.push(`Source-like file in project: ${full}`);
+    else if(/\.(m4a|mp3|mp4|wav|pptx?|pdf)$/i.test(item.name)||/전체전사|_original\.txt$/i.test(item.name))errors.push(`Source-like file in project: ${full}`);
   }};walk(path.join(root,dir));
 }
 
 const home=fs.readFileSync(path.join(docs,'index.html'),'utf8');
 if(/읽는 방법|class="home-note"|class="hero-formula"|class="path-line"/.test(home))errors.push('Redundant homepage instructions or decorations remain');
-if(lectures.length!==10)errors.push(`${lectures.length}/10 lecture pages`);
-if(readings.length!==11)errors.push(`${readings.length}/11 reading pages`);
+if(lectures.length!==index.length)errors.push(`${lectures.length}/${index.length} lecture pages`);
+if(readings.length!==12)errors.push(`${readings.length}/12 reading pages`);
 const ferguson=fs.readFileSync(path.join(readingDir,'ferguson.html'),'utf8');
 if(!ferguson.includes('https://embed.ted.com/talks/niall_ferguson_the_6_killer_apps_of_prosperity'))errors.push('Ferguson video embed missing');
+const industrialVideo=fs.readFileSync(path.join(readingDir,'industrial-revolution-video.html'),'utf8');
+if(!industrialVideo.includes('https://clip-viewer.naver.com/oembed/?seedMediaId=44B0C2C3A9F3410EF27FCEDDE8B2DD1CF103'))errors.push('Industrial Revolution video embed missing');
 for(const name of readings){
   const readingGuide=fs.readFileSync(path.join(readingDir,name),'utf8');
   if(readingGuide.includes('reading-question-count')||/\d+개 (?:질문 )?펼쳐보기/.test(readingGuide))errors.push(`${name} reading guide shows question-count labels`);
 }
 if(!fs.readFileSync(path.join(lectureDir,'261007.html'),'utf8').includes('href="../reading/ferguson.html"'))errors.push('Ferguson lecture link missing');
-if(slideSections!==688||images!==688||expectedSlides!==688)errors.push(`Slide coverage: ${slideSections} sections, ${images} images, ${expectedSlides} expected`);
+if(!fs.readFileSync(path.join(lectureDir,'261028.html'),'utf8').includes('href="../reading/industrial-revolution-video.html"'))errors.push('Industrial Revolution video lecture link missing');
+if(slideSections!==expectedSlides||images!==expectedSlides)errors.push(`Slide coverage: ${slideSections} sections, ${images} images, ${expectedSlides} expected`);
+const exam=fs.readFileSync(path.join(docs,'exam.html'),'utf8');
+const examQuestions=readExam(root).flatMap(topic=>topic.questions);
+const cards=[...exam.matchAll(/<article class="exam-question" id="([^"]+)" data-exam-question data-format="([^"]+)"( data-mock)?>/g)];
+if(!home.includes('href="exam.html"'))errors.push('Exam entry missing from home');
+if(cards.length!==examQuestions.length||cards.some((card,i)=>card[1]!==examQuestions[i]?.id||card[2]!==examQuestions[i]?.format||Boolean(card[3])!==Boolean(examQuestions[i]?.mock)))errors.push('Exam question cards do not match the question bank');
+if([...exam.matchAll(/<details class="question"><summary>정답과 해설<\/summary>/g)].length!==cards.length)errors.push('Missing exam answer disclosure');
+const mock=cards.filter(card=>card[3]);
+if(mock.filter(card=>!card[1].startsWith('assignment-')).length!==20||[1,2,3,4,5].some(n=>mock.filter(card=>card[1].startsWith('assignment-'+n+'-')).length!==1))errors.push('Mock exam must have 20 lecture questions and one per assignment');
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
-else console.log(`Verified ${lectures.length} lectures, ${slideSections} slide explanations and images, ${readings.length} reading guides with ${readingQuestions} disclosure answers, navigation and links.`);
+else console.log(`Verified ${lectures.length} lectures, ${slideSections} slide explanations and images, ${readings.length} reading guides with ${readingQuestions} disclosure answers, ${cards.length} exam questions and their links.`);

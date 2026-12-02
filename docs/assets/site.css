@@ -186,3 +186,23 @@ details.question{border:1px solid #dce6e7;border-radius:8px;background:#f1f7f6;p
 @media(max-width:760px){.lecture-start{align-items:flex-start;gap:12px;flex-wrap:wrap}.original-dialog{width:100vw;max-height:100vh;border-radius:0}.original-panel{height:100vh;max-height:100vh}.original-controls{gap:10px 12px}.original-search-label{margin-left:0;width:100%}.original-search-label input{width:100%;flex:1}.original-page-view{padding:15px;font-size:16px}}
 @media(max-width:760px){html{scroll-padding-top:94px}.site-header{height:auto;min-height:72px;padding-top:8px;padding-bottom:8px}.brand{min-width:0;flex:1;white-space:normal;line-height:1.25}.brand-mark,.search-trigger{flex:none}.brand-title{white-space:normal}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.exam-nav-link{margin-left:auto;color:var(--teal);font-size:13px;font-weight:750;white-space:nowrap;padding:7px 9px;border-radius:8px}
+.exam-nav-link[aria-current],.exam-nav-link:hover{background:var(--soft-teal);text-decoration:none}
+.exam-nav-link+.search-trigger{margin-left:0}
+.exam-hero .lecture-intro p{margin:.3em 0}
+.exam-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;max-width:900px;margin-top:20px;font-size:14px}
+.exam-controls[hidden],.exam-section[hidden],.exam-question[hidden],.slide-nav a[hidden]{display:none}
+.exam-controls [role=group]{display:flex;gap:6px}
+.exam-controls button,.exam-controls select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 10px;font:inherit}
+.exam-controls button{cursor:pointer}
+.exam-controls button[aria-pressed=true]{background:var(--soft-teal);color:#1d5b61;border-color:#a9cac8;font-weight:750}
+.exam-controls p{margin:0;color:var(--muted)}
+.exam-controls [data-mock-guide]{flex-basis:100%}
+.exam-section{max-width:900px;padding:40px 0 48px}
+.exam-question{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px 13px;margin:13px 0;scroll-margin-top:82px}
+.exam-question .exam-format{color:var(--teal);font-size:12px;font-weight:750;margin:0 0 6px}
+.exam-prompt>p{margin:0 0 .55em}
+.exam-prompt>ol{margin:.25em 0 .65em}
+.exam-question details.question{margin:12px 0 0}
+@media(max-width:540px){.exam-controls{padding:12px}.exam-question{padding:12px}.exam-nav-link{padding:5px 4px;font-size:12px}}
