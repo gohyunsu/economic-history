@@ -9,7 +9,7 @@
 <p>세 항은 차례로 <strong>취업자당 산출</strong>, <strong>생산가능인구 한 명당 전체 취업자 수</strong>, <strong>총인구 중 생산가능인구 비중</strong>이다. <span class="math-inline">\(E\)</span>와 <span class="math-inline">\(W\)</span>가 약분되므로 정확한 항등식이다. <span class="math-inline">\(W/N\)</span> 상승은 인구배당의 <strong>연령구조상 기회</strong>를 뜻하며, 일자리와 생산성이 그 기회를 소득으로 바꾼다.</p>
 <details class="question"><summary>인구배당식의 취업자 비율은 왜 15~64세 고용률과 다른가?</summary><div class="question-answer"><p>전체 취업자 <span class="math-inline">\(E\)</span>에는 65세 이상도 포함된다. 15&#126;64세 취업자를 <span class="math-inline">\(E_W\)</span>, 그 밖의 취업자를 <span class="math-inline">\(E_{\mathrm{out}}\)</span>이라 두면 <span class="math-inline">\(E/W=E_W/W+E_{\mathrm{out}}/W\)</span>다. 공식 15&#126;64세 고용률은 첫 항 <span class="math-inline">\(E_W/W\)</span>다. <span class="math-inline">\(W=60\)</span>, <span class="math-inline">\(E_W=42\)</span>, 고령 취업자가 6명이면 고용률은 70%이고 항등식의 <span class="math-inline">\(E/W\)</span>는 80%다. 지표의 <strong>분자에 포함되는 연령</strong>을 확인해야 두 수치를 올바르게 비교할 수 있다.</p>
 </div></details>
-<details class="question"><summary>생산가능인구 비중이 높아졌는데 1인당 산출은 왜 줄어들 수 있나?</summary><div class="question-answer"><p>생산가능인구 비중이 높아져도 취업자 비율이나 생산성이 내려가면 1인당 산출은 줄 수 있다. 어느 변화가 더 컸는지는 항등식의 곱을 로그의 합으로 바꾸어 계산한다.</p>
+<details class="question"><summary>생산가능인구 비중이 높아졌는데 1인당 산출은 왜 줄어들 수 있나?</summary><div class="question-answer"><p>일할 나이의 사람이 많아져도 그 연령대에 견준 취업자 수가 크게 줄면 한 사람당 산출이 감소할 수 있다. 두 변화의 크기를 비교하기 위해 항등식의 곱에 로그를 취한다.</p>
 <div class="equation">\[\begin{aligned}
 \ln(Y/N)&amp;=\ln(Y/E)+\ln(E/W)+\ln(W/N),\\
 \Delta\ln(Y/N)&amp;=\Delta\ln(Y/E)+\Delta\ln(E/W)+\Delta\ln(W/N).
@@ -53,8 +53,7 @@
 </div></details>
 <details class="question"><summary>첫 번째와 두 번째 인구배당은 어떻게 다른가?</summary><div class="question-answer"><p><strong>첫 번째 인구배당</strong>은 출산율이 떨어진 뒤 일할 연령의 인구 비중이 커질 때 생긴다. 일자리가 늘어난 노동력을 흡수하면 소득을 버는 사람 한 명이 부양할 사람이 줄어든다. <strong>두 번째 인구배당</strong>은 더 오래 살 것을 예상한 가구가 노후에 쓸 자산을 마련하면서, 그 저축이 설비·교육에 투자되어 한 사람이 생산할 수 있는 양을 높이는 경로다. 저축을 생산에 연결할 금융시장과 연금 제도에 따라 두 번째 효과의 크기가 달라질 수 있다. <a href="https://bangladesh.unfpa.org/en/topics/demographic-dividend">UNFPA의 인구배당 설명</a>.</p>
 </div></details>
-<details class="question"><summary>생산가능인구 비중이 올라간 효과를 정책의 인과효과로 읽어도 되나?</summary><div class="question-answer"><p>성장 분해는 <strong>관찰된 소득 변화를 세 요소에 나누어 배분</strong>한다. 반면 정책의 인과효과는 같은 사회가 정책을 시행했을 때와 시행하지 않았을 때의 소득 차이다. 이를 구하려면 정책이 없었을 경로를 추정해야 한다.</p>
-<p>출산 변화는 훗날의 노동연령 인구뿐 아니라 현재 부모의 근로시간, 자녀 교육과 저축도 바꾼다. 따라서 정책은 <span class="math-inline">\(W/N\)</span>, <span class="math-inline">\(E/W\)</span>, <span class="math-inline">\(Y/E\)</span> 모두에 영향을 줄 수 있다. 앞의 <span class="math-inline">\(+0.0800\)</span>은 연령구성 항의 로그 변화이고, 정책의 총효과는 이런 <strong>노동·교육·자본 축적의 반응까지 포함한 비교</strong>로 구한다.</p>
+<details class="question"><summary>이 분해로 보육 정책이 소득을 얼마나 높였는지 알 수 있나?</summary><div class="question-answer"><p>보육 지원을 늘리면 부모가 일을 다시 시작할 수 있다. 이 경우 당장의 변화는 연령구성 <span class="math-inline">\(W/N\)</span>보다 취업 항 <span class="math-inline">\(E/W\)</span>에 나타난다. 지원이 출산에도 영향을 주면 작은 아이가 먼저 늘고, 그 아이들이 노동연령에 들어오는 시점에 <span class="math-inline">\(W/N\)</span>이 다시 바뀐다. 항등식은 이처럼 <strong>어느 항이 바뀌었는지</strong> 보여 준다. 실제 변화 중 정책이 일으킨 몫을 알려면 지원이 없었을 때의 취업과 출산 경로를 추정해 비교해야 한다. <a href="../lecture/260909.html#s023">반사실적 비교의 구조</a>.</p>
 </div></details>
 <details class="question"><summary>1인당 생산이 늘면 모든 세대의 생활수준도 함께 좋아지나?</summary><div class="question-answer"><p><span class="math-inline">\(Y/N\)</span>은 전체 산출을 인구로 나눈 <strong>평균</strong>이다. 인구가 100명일 때 산출이 1,000에서 1,100으로 늘면 1인당 값은 10에서 11로 오르지만, 증가분 100이 한 사람에게만 돌아가면 나머지 가구의 소득은 그대로다. 청년 실업이나 자녀·노인 돌봄 부담이 특정 가구에 집중될 수도 있다. 인구배당이 생활수준에 미친 영향을 보려면 <strong>평균 산출의 회계상 증가</strong>에 더해 연령별 고용·임금, 중위 가구소득, 공공서비스와 돌봄 시간을 살펴야 한다.</p>
 </div></details>
@@ -88,7 +87,7 @@
 </tr>
 </tbody></table>
 <p>1960&#126;2010년에는 유소년 비중이 줄면서 생산가능인구 비중 <span class="math-inline">\(W/N\)</span>이 55.56%에서 72.62%로 높아졌다. 일할 수 있는 연령의 몫이 커진 <strong>인구배당의 기회</strong>다. 실제 소득 증가에는 취업과 생산성의 변화도 함께 작용했다.</p>
-<p>2010&#126;2024년에는 유소년 비중이 5.82%포인트 더 낮아졌지만, 고령인구 비중은 8.28%포인트 높아졌다. 두 변화의 차이만큼 <span class="math-inline">\(W/N\)</span>은 2.46%포인트 내려가고, 총부양비는 생산가능인구 100명당 약 42.5명으로 다시 높아진다. 같은 출산 감소가 처음에는 유소년부양비를 낮추고, 작은 출생 코호트가 자라 노동연령에 들어올 무렵에는 생산가능인구의 공급을 줄이는 시간 순서를 볼 수 있다. 여기에 기존의 큰 코호트가 65세 이상으로 이동하면서 노년부양비도 오른다.</p>
+<p>2010&#126;2024년에는 유소년 비중이 5.82%포인트 더 낮아지고 고령인구 비중은 8.28%포인트 높아졌다. 일할 연령의 비중은 나머지 몫이므로 두 변화의 차이인 2.46%포인트만큼 내려갔다. 총부양비는 생산가능인구 100명당 약 42.5명으로 다시 높아졌다. 이번에는 유소년이 줄어드는 속도보다 고령인구가 늘어나는 속도가 컸다.</p>
 <details class="question"><summary>한국의 연령구조 변화가 1인당 산출에 기여한 몫은 어떻게 계산하나?</summary><div class="question-answer"><p>총부양비는 <span class="math-inline">\((N-W)/W=N/W-1\)</span>이다. 1960년과 2010년의 생산가능인구 비중을 넣으면 생산가능인구 100명당 부양연령 인구는 각각 약 80.0명과 37.7명이다.</p>
 <p>항등식 <span class="math-inline">\(Y/N=(Y/E)(E/W)(W/N)\)</span>에서 취업자당 산출과 취업자 비율을 고정하면 두 시점의 1인당 산출 비율은</p>
 <div class="equation">\[\frac{(Y/N)_{2010}}{(Y/N)_{1960}}
