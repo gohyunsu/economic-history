@@ -125,11 +125,16 @@ if(!fs.readFileSync(path.join(lectureDir,'261028.html'),'utf8').includes('href="
 if(slideSections!==expectedSlides||images!==expectedSlides)errors.push(`Slide coverage: ${slideSections} sections, ${images} images, ${expectedSlides} expected`);
 const exam=fs.readFileSync(path.join(docs,'exam.html'),'utf8');
 const examQuestions=readExam(root).flatMap(topic=>topic.questions);
-const cards=[...exam.matchAll(/<article class="exam-question" id="([^"]+)" data-exam-question data-format="([^"]+)"( data-mock)?>/g)];
+const cards=[...exam.matchAll(/<article class="exam-question" id="([^"]+)" data-exam-question data-format="([^"]+)"(?: data-mock="([\d ]+)")?( data-prior-topic)?>/g)];
 if(!home.includes('href="exam.html"'))errors.push('Exam entry missing from home');
-if(cards.length!==examQuestions.length||cards.some((card,i)=>card[1]!==examQuestions[i]?.id||card[2]!==examQuestions[i]?.format||Boolean(card[3])!==Boolean(examQuestions[i]?.mock)))errors.push('Exam question cards do not match the question bank');
+if(cards.length!==examQuestions.length||cards.some(([,id,format,mock,prior],i)=>{
+  const question=examQuestions[i];
+  return !question||id!==question.id||format!==question.format||(mock??'')!==question.mockSets.join(' ')||Boolean(prior)!==question.priorTopic;
+}))errors.push('Exam question cards do not match the question bank');
 if([...exam.matchAll(/<details class="question"><summary>정답과 해설<\/summary>/g)].length!==cards.length)errors.push('Missing exam answer disclosure');
-const mock=cards.filter(card=>card[3]);
-if(mock.filter(card=>!card[1].startsWith('assignment-')).length!==20||[1,2,3,4,5].some(n=>mock.filter(card=>card[1].startsWith('assignment-'+n+'-')).length!==1))errors.push('Mock exam must have 20 lecture questions and one per assignment');
+for(const set of new Set(examQuestions.flatMap(question=>question.mockSets))){
+  const mock=cards.filter(card=>card[3]?.split(' ').includes(String(set)));
+  if(mock.filter(card=>!card[1].startsWith('assignment-')).length!==20||[1,2,3,4,5].some(n=>mock.filter(card=>card[1].startsWith('assignment-'+n+'-')).length!==1))errors.push('Mock exam '+set+' must have 20 lecture questions and one per assignment');
+}
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
 else console.log(`Verified ${lectures.length} lectures, ${slideSections} slide explanations and images, ${readings.length} reading guides with ${readingQuestions} disclosure answers, ${cards.length} exam questions and their links.`);
