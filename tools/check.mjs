@@ -10,6 +10,8 @@ const lectureDir=path.join(docs,'lecture');
 const readingDir=path.join(docs,'reading');
 const lectures=fs.readdirSync(lectureDir).filter(x=>x.endsWith('.html'));
 const readings=fs.readdirSync(readingDir).filter(x=>x.endsWith('.html'));
+const examTopics=readExam(root);
+const assignments=examTopics.filter(({id})=>id.startsWith('assignment-'));
 let errors=[];
 let slideSections=0;
 let images=0;
@@ -76,7 +78,8 @@ for(const [id,expectedNumbers] of Object.entries({
 }
 
 const targets = new Map();
-for(const name of [...lectures.map(x=>`lecture/${x}`),...readings.map(x=>`reading/${x}`),'index.html','exam.html']){
+const assignmentPaths=assignments.map(({id})=>`assignment/${id}.html`);
+for(const name of [...lectures.map(x=>`lecture/${x}`),...readings.map(x=>`reading/${x}`),...assignmentPaths,'index.html','exam.html']){
   const file=path.join(docs,name);
   const html=fs.readFileSync(file,'utf8');
   if(html.includes('study-guide.pdf')||html.includes('class="pdf-link"'))errors.push(`Obsolete PDF link: ${name}`);
@@ -90,7 +93,7 @@ for(const name of [...lectures.map(x=>`lecture/${x}`),...readings.map(x=>`readin
     const local=decodeURIComponent(ref.split(/[?#]/)[0]);
     const destination=local?path.resolve(prefix,local):file;
     if(!fs.existsSync(destination))errors.push(`Broken local link: ${name} -> ${ref}`);
-    else if(name==='exam.html'&&ref.includes('#')){
+    else if((name==='exam.html'||name.startsWith('assignment/'))&&ref.includes('#')){
       if(!targets.has(destination)){
         const source=fs.readFileSync(destination,'utf8');
         targets.set(destination,new Set([...source.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1])));
@@ -124,7 +127,29 @@ if(!fs.readFileSync(path.join(lectureDir,'261007.html'),'utf8').includes('href="
 if(!fs.readFileSync(path.join(lectureDir,'261028.html'),'utf8').includes('href="../reading/industrial-revolution-video.html"'))errors.push('Industrial Revolution video lecture link missing');
 if(slideSections!==expectedSlides||images!==expectedSlides)errors.push(`Slide coverage: ${slideSections} sections, ${images} images, ${expectedSlides} expected`);
 const exam=fs.readFileSync(path.join(docs,'exam.html'),'utf8');
-const examQuestions=readExam(root).flatMap(topic=>topic.questions);
+const examQuestions=examTopics.flatMap(topic=>topic.questions);
+const searchIndex=fs.readFileSync(path.join(docs,'assets','search-index.js'),'utf8');
+const assignedReadings=[
+  ['mccloskey','david','goldin','greif'],
+  ['population-basics','demographic-transition','mortality-transition','fertility-transition'],
+  ['industrial-revolution-video'],
+  ['clark'],
+  ['yang'],
+];
+for(const [i,{id}] of assignments.entries()){
+  const source=fs.readFileSync(path.join(root,'content','assignments',id+'.md'),'utf8');
+  const html=fs.readFileSync(path.join(docs,assignmentPaths[i]),'utf8');
+  if(exam.split('href="'+assignmentPaths[i]+'"').length!==3||!html.includes('href="../exam.html#'+id+'"'))errors.push(id+': missing exam navigation');
+  const headings=[...source.matchAll(/^## /gm)];
+  const sections=[...html.matchAll(/<section class="reading-section" id="(a\d+)"/g)];
+  const nav=[...html.matchAll(/data-reading-link="(a\d+)"/g)];
+  if(headings.length===0||sections.length!==headings.length||nav.length!==headings.length||sections.some(([,anchor],j)=>nav[j]?.[1]!==anchor||!searchIndex.includes('"url":"'+assignmentPaths[i]+'#'+anchor+'"')))errors.push(id+': assignment section navigation or search mismatch');
+  if([...html.matchAll(/<details class="question"><summary>/g)].length!==[...source.matchAll(/^:::question /gm)].length||!html.includes('class="equation"'))errors.push(id+': missing assignment disclosure or displayed equation');
+  for(const reading of assignedReadings[i]){
+    const readingGuide=fs.readFileSync(path.join(readingDir,reading+'.html'),'utf8');
+    if(!html.includes('href="../reading/'+reading+'.html')||!readingGuide.includes('href="../'+assignmentPaths[i]+'"'))errors.push(id+': missing link to or from '+reading);
+  }
+}
 const cards=[...exam.matchAll(/<article class="exam-question" id="([^"]+)" data-exam-question data-format="([^"]+)"(?: data-mock="([\d ]+)")?( data-prior-topic)?>/g)];
 if(!home.includes('href="exam.html"'))errors.push('Exam entry missing from home');
 if(cards.length!==examQuestions.length||cards.some(([,id,format,mock,prior],i)=>{
@@ -137,4 +162,4 @@ for(const set of new Set(examQuestions.flatMap(question=>question.mockSets))){
   if(mock.filter(card=>!card[1].startsWith('assignment-')).length!==20||[1,2,3,4,5].some(n=>mock.filter(card=>card[1].startsWith('assignment-'+n+'-')).length!==1))errors.push('Mock exam '+set+' must have 20 lecture questions and one per assignment');
 }
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
-else console.log(`Verified ${lectures.length} lectures, ${slideSections} slide explanations and images, ${readings.length} reading guides with ${readingQuestions} disclosure answers, ${cards.length} exam questions and their links.`);
+else console.log(`Verified ${lectures.length} lectures, ${slideSections} slide explanations and images, ${readings.length} reading guides with ${readingQuestions} disclosure answers, ${assignments.length} assignment guides and ${cards.length} exam questions and their links.`);

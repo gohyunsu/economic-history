@@ -25,18 +25,18 @@ const meta = [
   {id:'261202', title:'전후 재건과 현대 세계경제', short:'브레턴 우즈·황금기·시장 통합', color:'teal', intro:'전후 유럽과 일본은 설비를 복구하는 동안 빠르게 성장했다. 그 성장이 달러를 중심으로 한 결제 질서, 무역 장벽 완화, 넓어진 시장과 어떻게 연결됐는지 살핀다.'},
 ];
 const readings = [
-  {id:'mccloskey', date:'260909', title:'Does the Past Have Useful Economics?', author:'D. N. McCloskey · 1976', source:'https://ideas.repec.org/a/aea/jeclit/v14y1976i2p434-61.html'},
-  {id:'david', date:'260909', title:'Clio and the Economics of QWERTY', author:'Paul A. David · 1985', source:'https://www.jstor.org/stable/1805621'},
-  {id:'goldin', date:'260909', title:'Cliometrics and the Nobel', author:'Claudia Goldin · 1995', source:'https://www.aeaweb.org/articles?id=10.1257/jep.9.2.191'},
-  {id:'greif', date:'260909', title:'Cliometrics after 40 years', author:'Avner Greif · 1997', source:'https://web.stanford.edu/~avner/Greif_Papers/1997%20Clio%20AER.pdf'},
-  {id:'population-basics', date:'260916', title:'인구와 경제: 기본 개념 검토', author:'한국의 경제발전과 인구변동 · 1차시', source:'https://youtu.be/luHh0S9SlH4'},
-  {id:'demographic-transition', date:'260916', title:'인구변천', author:'한국의 경제발전과 인구변동 · 2차시', source:'https://youtu.be/J4jeB1QHjOY'},
-  {id:'mortality-transition', date:'260916', title:'사망률 변천', author:'한국의 경제발전과 인구변동 · 3차시', source:'https://youtu.be/953x7Le4PnY'},
-  {id:'fertility-transition', date:'260916', title:'출생률 변천', author:'한국의 경제발전과 인구변동 · 4차시', source:'https://youtu.be/d1JINF3af34'},
+  {id:'mccloskey', assignment:1, date:'260909', title:'Does the Past Have Useful Economics?', author:'D. N. McCloskey · 1976', source:'https://ideas.repec.org/a/aea/jeclit/v14y1976i2p434-61.html'},
+  {id:'david', assignment:1, date:'260909', title:'Clio and the Economics of QWERTY', author:'Paul A. David · 1985', source:'https://www.jstor.org/stable/1805621'},
+  {id:'goldin', assignment:1, date:'260909', title:'Cliometrics and the Nobel', author:'Claudia Goldin · 1995', source:'https://www.aeaweb.org/articles?id=10.1257/jep.9.2.191'},
+  {id:'greif', assignment:1, date:'260909', title:'Cliometrics after 40 years', author:'Avner Greif · 1997', source:'https://web.stanford.edu/~avner/Greif_Papers/1997%20Clio%20AER.pdf'},
+  {id:'population-basics', assignment:2, date:'260916', title:'인구와 경제: 기본 개념 검토', author:'한국의 경제발전과 인구변동 · 1차시', source:'https://youtu.be/luHh0S9SlH4'},
+  {id:'demographic-transition', assignment:2, date:'260916', title:'인구변천', author:'한국의 경제발전과 인구변동 · 2차시', source:'https://youtu.be/J4jeB1QHjOY'},
+  {id:'mortality-transition', assignment:2, date:'260916', title:'사망률 변천', author:'한국의 경제발전과 인구변동 · 3차시', source:'https://youtu.be/953x7Le4PnY'},
+  {id:'fertility-transition', assignment:2, date:'260916', title:'출생률 변천', author:'한국의 경제발전과 인구변동 · 4차시', source:'https://youtu.be/d1JINF3af34'},
   {id:'ferguson', date:'261007', title:'The 6 killer apps of prosperity', author:'Niall Ferguson · TEDGlobal 2011', source:'https://www.ted.com/talks/niall_ferguson_the_6_killer_apps_of_prosperity', format:'video', embed:'https://embed.ted.com/talks/niall_ferguson_the_6_killer_apps_of_prosperity'},
-  {id:'industrial-revolution-video', date:'261028', title:'영국의 산업혁명', author:'이철희 · 서울대학교 경제학부 · 2021', source:'https://m.naver.com/shorts/?seedMediaId=44B0C2C3A9F3410EF27FCEDDE8B2DD1CF103&serviceType=NTV', format:'video', embed:'https://clip-viewer.naver.com/oembed/?seedMediaId=44B0C2C3A9F3410EF27FCEDDE8B2DD1CF103&mediaType=LONG_FORM&serviceType=NTV', videoTitle:'영국의 산업혁명 - 서울대학교 경제학부 이철희 교수 풀강연'},
-  {id:'clark', date:'261028', title:'A Farewell to Alms · Chapter 1', author:'Gregory Clark · 2007 · pp. 1–16', source:'https://faculty.econ.ucdavis.edu/faculty/gclark/Farewell%20to%20Alms/FTA-chapter1.pdf'},
-  {id:'yang', date:'261104', title:'프랑스·독일의 공업화와 금융제도', author:'양동휴 · 『경제사 산책』 · pp. 95–100, 132–134', source:'https://m.yes24.com/goods/detail/2706947', originalLinkLabel:'자료 정보 보기', originalQualityNote:'정확한 인용은 인쇄본의 해당 쪽과 대조하세요.'},
+  {id:'industrial-revolution-video', assignment:3, date:'261028', title:'영국의 산업혁명', author:'이철희 · 서울대학교 경제학부 · 2021', source:'https://m.naver.com/shorts/?seedMediaId=44B0C2C3A9F3410EF27FCEDDE8B2DD1CF103&serviceType=NTV', format:'video', embed:'https://clip-viewer.naver.com/oembed/?seedMediaId=44B0C2C3A9F3410EF27FCEDDE8B2DD1CF103&mediaType=LONG_FORM&serviceType=NTV', videoTitle:'영국의 산업혁명 - 서울대학교 경제학부 이철희 교수 풀강연'},
+  {id:'clark', assignment:4, date:'261028', title:'A Farewell to Alms · Chapter 1', author:'Gregory Clark · 2007 · pp. 1–16', source:'https://faculty.econ.ucdavis.edu/faculty/gclark/Farewell%20to%20Alms/FTA-chapter1.pdf'},
+  {id:'yang', assignment:5, date:'261104', title:'프랑스·독일의 공업화와 금융제도', author:'양동휴 · 『경제사 산책』 · pp. 95–100, 132–134', source:'https://m.yes24.com/goods/detail/2706947', originalLinkLabel:'자료 정보 보기', originalQualityNote:'정확한 인용은 인쇄본의 해당 쪽과 대조하세요.'},
 ];
 const slideIndex = JSON.parse(fs.readFileSync(path.join(root,'content','slide-index.json'),'utf8'));
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -96,7 +96,7 @@ const mathjax=`<script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']],displ
 const navCards=current=>lectures.map(c=>`<a class="chapter-link ${current===c.id?'is-current':''}" href="../lecture/${c.id}.html"><span class="chapter-num">${c.id.slice(2)}</span><span><strong>${esc(c.title)}</strong><small>${esc(c.short)}</small></span><span class="chapter-count">${c.count}</span></a>`).join('');
 function shell(pageTitle,body,prefix=''){
   const examNav=`<a class="exam-nav-link" href="${prefix}exam.html"${pageTitle==='기말 예상 문제'?' aria-current="page"':''}>기말 대비</a>`;
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="경제사 슬라이드별 학습 가이드"><title>${esc(pageTitle)} · 경제사</title><link rel="stylesheet" href="${prefix}assets/site.css?v=${cssVersion}">${mathjax}</head><body data-prefix="${prefix}"><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><a class="brand" href="${prefix}index.html"><span class="brand-mark">∂</span><span class="brand-title">경제사 <b>가이드</b></span></a><span class="header-divider"></span><span class="header-subtitle">슬라이드별 학습 가이드</span>${examNav}<button type="button" class="search-trigger" data-search-trigger aria-label="전체 검색 열기"><span>⌕</span> 검색 <kbd>/</kbd></button></header>${body}<dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog><dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">슬라이드와 읽기 해설을 함께 검색합니다. Esc로 닫기</p></div></dialog><script src="${prefix}assets/search-index.js"></script><script src="${prefix}assets/site.js?v=${scriptVersion}"></script></body></html>`;
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="경제사 슬라이드별 학습 가이드"><title>${esc(pageTitle)} · 경제사</title><link rel="stylesheet" href="${prefix}assets/site.css?v=${cssVersion}">${mathjax}</head><body data-prefix="${prefix}"><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><a class="brand" href="${prefix}index.html"><span class="brand-mark">∂</span><span class="brand-title">경제사 <b>가이드</b></span></a><span class="header-divider"></span><span class="header-subtitle">슬라이드별 학습 가이드</span>${examNav}<button type="button" class="search-trigger" data-search-trigger aria-label="전체 검색 열기"><span>⌕</span> 검색 <kbd>/</kbd></button></header>${body}<dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog><dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">슬라이드·읽기·과제 해설을 함께 검색합니다. Esc로 닫기</p></div></dialog><script src="${prefix}assets/search-index.js"></script><script src="${prefix}assets/site.js?v=${scriptVersion}"></script></body></html>`;
 }
 function sidebar(c){return `<aside class="sidebar"><a class="sidebar-home" href="../index.html">← 전체 목차</a><div class="sidebar-label">슬라이드 묶음</div><nav aria-label="슬라이드 묶음 목록" class="chapter-nav">${navCards(c.id)}</nav><div class="sidebar-label sidebar-label-slides">이 자료의 슬라이드</div><nav aria-label="슬라이드 목차" class="slide-nav">${c.slides.map(s=>`<a href="#s${String(s.number).padStart(3,'0')}" data-slide-link="${String(s.number).padStart(3,'0')}"><span>${String(s.number).padStart(2,'0')}</span>${esc(s.title)}</a>`).join('')}</nav></aside>`;}
 function writeIndex(){
@@ -126,31 +126,56 @@ function writeReading(r){
   const c=lectures.find(x=>x.id===r.date);
   const isTextReading=r.format!=='video'&&!/^https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//.test(r.source);
   const contentType=r.format==='video'?'VIDEO':'READING';
+  const assignmentLink=r.assignment?`<a href="../assignment/assignment-${r.assignment}.html">과제 ${r.assignment} 해설 →</a>`:'';
   const originalButton=isTextReading?`<button type="button" class="original-text-trigger" data-original-open>원문 텍스트 창 열기 ↗</button>`:'';
   const originalDialog=isTextReading?`<dialog id="original-text-dialog" class="original-dialog" data-reading-id="${r.id}"><div class="original-panel"><header class="original-panel-header"><div><span class="slide-index">ORIGINAL TEXT</span><h2>${esc(r.title)}</h2></div><button type="button" class="dialog-close" data-original-close aria-label="원문 텍스트 창 닫기">×</button></header><p class="original-file-note">쪽별로 원문을 읽고, 텍스트를 선택하거나 본문에서 검색할 수 있습니다. <a href="${esc(r.source)}" target="_blank" rel="noopener">${esc(r.originalLinkLabel||'원문 자료 보기')} ↗</a></p><div class="original-status" data-original-status role="status">원문 텍스트를 불러오는 중입니다.</div><div class="original-controls"><button type="button" data-original-prev aria-label="이전 쪽">←</button><label>원문 쪽 <select data-original-page aria-label="원문 쪽 선택"></select></label><button type="button" data-original-next aria-label="다음 쪽">→</button><label class="original-search-label">본문 검색 <input type="search" data-original-search placeholder="원문에서 검색" aria-label="원문 본문 검색"></label></div><div class="original-matches" data-original-matches aria-live="polite"></div><div class="original-page-view" data-original-view tabindex="0"></div><p class="original-quality-note">${esc(r.originalQualityNote||'정확한 인용은 원문 PDF와 대조하세요.')}</p></div></dialog>`:'';
   const diagram=r.id==='demographic-transition'?'<figure class="concept-figure reading-diagram"><img src="../assets/diagrams/demographic-transition.svg" alt="사망률이 먼저 낮아지고 출생률이 뒤이어 낮아지는 인구변천 도식"><figcaption>곡선 사이의 간격이 자연증가율을 결정한다. 각 나라의 실제 전환 시기와 속도는 다르다.</figcaption></figure>':'';
   const video=r.embed?`<section class="reading-video" aria-label="강연 영상"><div class="reading-video-heading"><span class="slide-index">WATCH THE TALK</span><span>${esc(r.author)}</span></div><div class="reading-video-frame"><iframe src="${esc(r.embed)}" title="${esc(r.videoTitle||r.title)}" loading="lazy" allow="autoplay; clipboard-write; web-share; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>`:'';
-  const sections=r.markdown.trim().split(/(?=^## )/m);
-  const headings=sections.map(section=>{
-    const heading=section.match(/^## (.+)\r?\n/);
-    if(!heading)throw new Error(`${r.id}: reading section needs a level-two heading`);
-    return heading[1];
-  });
-  const readingHtml=sections.map((section,i)=>{
-    const n=String(i+1).padStart(2,'0');
-    const content=section.replace(/^## .+\r?\n/,'').trim();
-    return `<section class="reading-section" id="r${n}"><div class="slide-heading"><span class="slide-index">${contentType} / ${n}</span><h2>${esc(headings[i])}</h2></div><div class="reading-section-body">${htmlWithMath(content)}</div></section>`;
-  }).join('');
-  const readingNav=headings.map((title,i)=>`<a href="#r${String(i+1).padStart(2,'0')}" data-reading-link="r${String(i+1).padStart(2,'0')}"><span>${String(i+1).padStart(2,'0')}</span>${esc(title)}</a>`).join('');
-  const body=`<div class="layout"><aside class="sidebar"><a class="sidebar-home" href="../lecture/${c.id}.html">← ${esc(c.title)}</a><div class="sidebar-label">함께 읽는 자료</div><nav class="chapter-nav">${readingDocs.filter(x=>x.date===r.date).map(x=>`<a class="chapter-link ${x.id===r.id?'is-current':''}" href="${x.id}.html"><span class="chapter-num">↗</span><span><strong>${esc(x.title)}</strong><small>${esc(x.author)}</small></span></a>`).join('')}</nav><div class="sidebar-label sidebar-label-slides">이 ${r.format==='video'?'영상':'읽기'}의 차례</div><nav aria-label="읽기 자료 목차" class="slide-nav">${readingNav}</nav></aside><main class="lecture-main"><section class="lecture-hero"><div class="eyebrow">${contentType} · ${r.date.slice(2)} · ${headings.length}개 주제</div><h1>${esc(r.title)}</h1><div class="lecture-intro"><p>${esc(r.author)}</p></div><div class="lecture-start"><div class="reading-source-actions"><a href="${esc(r.source)}" target="_blank" rel="noopener">${r.embed?'영상 원본 보기':'원문 정보와 자료 보기'} ↗</a>${originalButton}</div><a href="#r01">첫 주제로 내려가기 ↓</a></div></section>${video}${diagram}<article class="reading-body explanation">${readingHtml}</article><nav class="chapter-pager"><a href="../lecture/${c.id}.html"><small>슬라이드로 돌아가기</small><strong>← ${esc(c.title)}</strong></a></nav><footer class="site-footer">경제사 · 2026-2</footer></main></div>${originalDialog}`;
+  const {sections,html:readingHtml,nav:readingNav}=studySections(r.markdown,r.id,'r',contentType);
+  const headings=sections.map(section=>section.title);
+  const body=`<div class="layout"><aside class="sidebar"><a class="sidebar-home" href="../lecture/${c.id}.html">← ${esc(c.title)}</a><div class="sidebar-label">함께 읽는 자료</div><nav class="chapter-nav">${readingDocs.filter(x=>x.date===r.date).map(x=>`<a class="chapter-link ${x.id===r.id?'is-current':''}" href="${x.id}.html"><span class="chapter-num">↗</span><span><strong>${esc(x.title)}</strong><small>${esc(x.author)}</small></span></a>`).join('')}</nav><div class="sidebar-label sidebar-label-slides">이 ${r.format==='video'?'영상':'읽기'}의 차례</div><nav aria-label="읽기 자료 목차" class="slide-nav">${readingNav}</nav></aside><main class="lecture-main"><section class="lecture-hero"><div class="eyebrow">${contentType} · ${r.date.slice(2)} · ${headings.length}개 주제</div><h1>${esc(r.title)}</h1><div class="lecture-intro"><p>${esc(r.author)}</p></div><div class="lecture-start"><div class="reading-source-actions"><a href="${esc(r.source)}" target="_blank" rel="noopener">${r.embed?'영상 원본 보기':'원문 정보와 자료 보기'} ↗</a>${originalButton}${assignmentLink}</div><a href="#r01">첫 주제로 내려가기 ↓</a></div></section>${video}${diagram}<article class="reading-body explanation">${readingHtml}</article><nav class="chapter-pager"><a href="../lecture/${c.id}.html"><small>슬라이드로 돌아가기</small><strong>← ${esc(c.title)}</strong></a></nav><footer class="site-footer">경제사 · 2026-2</footer></main></div>${originalDialog}`;
   fs.writeFileSync(path.join(docs,'reading',`${r.id}.html`),shell(r.title,body,'../'));
 }
-fs.mkdirSync(path.join(docs,'lecture'),{recursive:true});fs.mkdirSync(path.join(docs,'reading'),{recursive:true});fs.mkdirSync(path.join(docs,'assets'),{recursive:true});
+function studySections(markdown,pageId,prefix,label=''){
+  const sections=markdown.trim().split(/(?=^## )/m).map((section,index)=>{
+    const heading=section.match(/^## (.+)\r?\n/);
+    if(!heading)throw new Error(`${pageId}: each study section needs a level-two heading`);
+    const number=String(index+1).padStart(2,'0');
+    return {id:prefix+number,number,title:heading[1],content:section.slice(heading[0].length).trim()};
+  });
+  const html=sections.map(({id,number,title,content})=>{
+    const index=label?`<span class="slide-index">${label} / ${number}</span>`:'';
+    return `<section class="reading-section" id="${id}"><div class="slide-heading">${index}<h2>${esc(title)}</h2></div><div class="reading-section-body">${htmlWithMath(content)}</div></section>`;
+  }).join('');
+  const nav=sections.map(({id,number,title})=>`<a href="#${id}" data-reading-link="${id}">${label?`<span>${number}</span>`:''}${esc(title)}</a>`).join('');
+  return {sections,html,nav};
+}
+
+function writeAssignment(assignment,assignments){
+  const {id,title,html,nav}=assignment;
+  const practice=`../exam.html#${id}`;
+  const assignmentNav=assignments.map(other=>{
+    const current=other.id===id?' is-current':'';
+    return `<a class="chapter-link${current}" href="${other.id}.html"${current?' aria-current="page"':''}><span class="chapter-num">${other.id.split('-')[1]}</span><strong>${esc(other.title.split(' · ')[1])}</strong></a>`;
+  }).join('');
+  const body=`<div class="layout"><aside class="sidebar"><a class="sidebar-home" href="../exam.html#assignment-guides">← 과제 해설 목록</a><div class="sidebar-label">과제 해설</div><nav class="chapter-nav" aria-label="과제 해설 목록">${assignmentNav}</nav><div class="sidebar-label sidebar-label-slides">해설 차례</div><nav class="slide-nav" aria-label="해설 차례">${nav}</nav></aside><main class="lecture-main"><section class="lecture-hero"><h1>${esc(title)}</h1><div class="lecture-start"><a href="${practice}">과제 확인 문제 풀기 →</a></div></section><article class="reading-body explanation">${html}</article><nav class="chapter-pager" aria-label="과제 이동"><a href="../exam.html#assignment-guides"><strong>← 과제 해설 목록</strong></a><a href="${practice}"><strong>과제 확인 문제 풀기 →</strong></a></nav><footer class="site-footer">경제사 · 2026-2</footer></main></div>`;
+  fs.writeFileSync(path.join(docs,'assignment',`${id}.html`),shell(title,body,'../'));
+}
+
+for(const directory of ['lecture','reading','assignment','assets'])fs.mkdirSync(path.join(docs,directory),{recursive:true});
 const examTopics=readExam(root);
+const assignments=examTopics.filter(topic=>topic.id.startsWith('assignment-')).map(({id,title})=>{
+  const markdown=fs.readFileSync(path.join(root,'content','assignments',`${id}.md`),'utf8');
+  return {id,title,...studySections(markdown,id,'a')};
+});
 writeIndex();lectures.forEach(writeLecture);readingDocs.forEach(writeReading);
+assignments.forEach(assignment=>writeAssignment(assignment,assignments));
 const examPage=renderExam(examTopics,htmlWithMath,esc)+`<script type="module" src="assets/exam.js?v=${examScriptVersion}"></script>`;
 fs.writeFileSync(path.join(docs,'exam.html'),shell('기말 예상 문제',examPage));
 const indexText=markdown=>markdown.replace(/^:::question /gm,'').replace(/^:::[ \t]*$/gm,'').replace(/<[^>]+>|\$\$?/g,' ').replace(/[*_`#|\\]/g,' ').replace(/\s+/g,' ');
 const search=[...lectures.flatMap(c=>c.slides.map(s=>({url:`lecture/${c.id}.html#s${String(s.number).padStart(3,'0')}`,chapterTitle:c.title,slide:String(s.number),title:s.title,text:indexText(s.markdown)}))),...readingDocs.map(r=>({url:`reading/${r.id}.html`,chapterTitle:'읽기 자료',slide:'읽기',title:r.title,text:indexText(r.markdown)}))];
+for(const {id,title,sections} of assignments){
+  search.push(...sections.map(section=>({url:`assignment/${id}.html#${section.id}`,chapterTitle:title,slide:'과제 해설',title:section.title,text:indexText(section.content)})));
+}
 fs.writeFileSync(path.join(docs,'assets','search-index.js'),`window.GUIDE_SEARCH=${JSON.stringify(search)};\n`);
 console.log(`Built ${lectures.length} lectures and ${search.length} searchable sections`);

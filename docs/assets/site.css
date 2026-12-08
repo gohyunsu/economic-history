@@ -191,6 +191,12 @@ details.question{border:1px solid #dce6e7;border-radius:8px;background:#f1f7f6;p
 .exam-nav-link[aria-current],.exam-nav-link:hover{background:var(--soft-teal);text-decoration:none}
 .exam-nav-link+.search-trigger{margin-left:0}
 .exam-hero .lecture-intro p{margin:.3em 0}
+.exam-assignment-guides{max-width:900px;margin-top:22px;scroll-margin-top:82px}
+.exam-assignment-guides h2{font-size:20px;line-height:1.4;letter-spacing:-.025em;margin:0 0 10px}
+.exam-assignment-guides nav{display:flex;flex-wrap:wrap;gap:7px}
+.exam-assignment-guides a{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 11px;color:var(--teal);font-size:13px;font-weight:700}
+.exam-assignment-guides a:hover{background:var(--soft-teal)}
+.exam-guide-link{display:inline-block;margin-top:8px;color:var(--teal);font-size:13px;font-weight:700}
 .exam-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;max-width:900px;margin-top:20px;font-size:14px}
 .exam-controls[hidden],.exam-controls [hidden],.exam-section[hidden],.exam-question[hidden],.slide-nav a[hidden]{display:none}
 .exam-modes{display:flex;flex-wrap:wrap;gap:6px}

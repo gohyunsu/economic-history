@@ -68,13 +68,16 @@ export function readExam(root) {
 
 export function renderExam(topics, htmlWithMath, esc) {
   const nav = topics.map(({id, title}) => '<a href="#' + id + '" data-reading-link="' + id + '">' + esc(title) + '</a>').join('');
+  const assignments = topics.filter(({id}) => id.startsWith('assignment-'));
+  const guides = assignments.map(({id, title}) => '<a href="assignment/' + id + '.html">' + esc(title) + ' <span aria-hidden="true">→</span></a>').join('');
   const sectionHtml = topics.map(({id, title, questions}) => {
     const cards = questions.map(question => {
       const mock = question.mockSets.length ? ' data-mock="' + question.mockSets.join(' ') + '"' : '';
       const priorTopic = question.priorTopic ? '<span class="exam-source"> · 기출 주제 응용</span>' : '';
       return '<article class="exam-question" id="' + question.id + '" data-exam-question data-format="' + question.format + '"' + mock + (question.priorTopic ? ' data-prior-topic' : '') + '><p class="exam-format">' + question.format + priorTopic + '</p><div class="exam-prompt">' + htmlWithMath(question.prompt) + '</div><details class="question"><summary>정답과 해설</summary><div class="question-answer">' + htmlWithMath(question.answer) + '</div></details></article>';
     }).join('');
-    return '<section class="reading-section exam-section" id="' + id + '"><div class="slide-heading"><h2>' + esc(title) + '</h2></div>' + cards + '</section>';
+    const guide = id.startsWith('assignment-') ? '<a class="exam-guide-link" href="assignment/' + id + '.html">과제 해설 열기 <span aria-hidden="true">→</span></a>' : '';
+    return '<section class="reading-section exam-section" id="' + id + '"><div class="slide-heading"><h2>' + esc(title) + '</h2>' + guide + '</div>' + cards + '</section>';
   }).join('');
   const options = [...formats].map(format => '<option>' + format + '</option>').join('');
   const sets = mockSelections.map((_, index) => '<option value="' + (index + 1) + '">' + (index + 1) + '회</option>').join('');
@@ -84,6 +87,8 @@ export function renderExam(topics, htmlWithMath, esc) {
     '<p><strong>강의 40점</strong> · 10월 28일~12월 2일 강의의 이해와 응용</p>' +
     '<p><strong>과제 확인 30점</strong> · 과제 1~5 각 5점, 모두 정답이면 5점 가산</p>' +
     '<p>정오형·선다형·단답형·빈칸 채우기 등 · 서술형·논술형 미출제</p></div></section>' +
+    '<section id="assignment-guides" class="exam-assignment-guides" aria-labelledby="assignment-guides-title">' +
+    '<h2 id="assignment-guides-title">과제 해설</h2><nav aria-labelledby="assignment-guides-title">' + guides + '</nav></section>' +
     '<div class="exam-controls" data-exam-controls hidden><div class="exam-modes" role="group" aria-label="연습 방식">' +
     '<button type="button" data-exam-mode="all" aria-pressed="true">전체 문제</button>' +
     '<button type="button" data-exam-mode="prior" aria-pressed="false">기출 주제 응용</button>' +
