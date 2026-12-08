@@ -144,7 +144,12 @@ for(const [i,{id}] of assignments.entries()){
   const sections=[...html.matchAll(/<section class="reading-section" id="(a\d+)"/g)];
   const nav=[...html.matchAll(/data-reading-link="(a\d+)"/g)];
   if(headings.length===0||sections.length!==headings.length||nav.length!==headings.length||sections.some(([,anchor],j)=>nav[j]?.[1]!==anchor||!searchIndex.includes('"url":"'+assignmentPaths[i]+'#'+anchor+'"')))errors.push(id+': assignment section navigation or search mismatch');
-  if([...html.matchAll(/<details class="question"><summary>/g)].length!==[...source.matchAll(/^:::question /gm)].length||!html.includes('class="equation"'))errors.push(id+': missing assignment disclosure or displayed equation');
+  const disclosures=[...html.matchAll(/<details class="question"><summary>/g)].length;
+  const questions=[...source.matchAll(/^:::question /gm)].length;
+  if(disclosures!==questions)errors.push(id+': assignment disclosure count mismatch');
+  const equations=[...html.matchAll(/class="equation"/g)].length;
+  const equationDelimiters=[...source.matchAll(/^\$\$\s*$/gm)].length;
+  if(equations*2!==equationDelimiters)errors.push(id+': assignment displayed equation count mismatch');
   for(const reading of assignedReadings[i]){
     const readingGuide=fs.readFileSync(path.join(readingDir,reading+'.html'),'utf8');
     if(!html.includes('href="../reading/'+reading+'.html')||!readingGuide.includes('href="../'+assignmentPaths[i]+'"'))errors.push(id+': missing link to or from '+reading);
